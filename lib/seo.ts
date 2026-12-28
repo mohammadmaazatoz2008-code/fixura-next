@@ -1,0 +1,66 @@
+import type { Metadata } from 'next';
+import { SHARE_IMAGE, SITE_URL } from '@/data/site';
+import type { Category, Faq } from '@/data/services';
+
+export const pageUrl = (path: string) => SITE_URL + (path === '/' ? '/' : path);
+
+/** Title, description, canonical, Open Graph and Twitter tags for one page. */
+export function pageMetadata({
+  path,
+  title,
+  description,
+  noindex,
+}: {
+  path: string;
+  title: string;
+  description: string;
+  noindex?: boolean;
+}): Metadata {
+  const image = { url: SHARE_IMAGE.url, width: SHARE_IMAGE.width, height: SHARE_IMAGE.height, alt: SHARE_IMAGE.alt };
+  return {
+    title: { absolute: title },
+    description,
+    ...(noindex ? { robots: { index: false } } : { alternates: { canonical: path } }),
+    openGraph: { type: 'website', siteName: 'Fixura', locale: 'en_AE', title, description, url: path, images: [image] },
+    twitter: { card: 'summary_large_image', title, description, images: [SHARE_IMAGE.url] },
+  };
+}
+
+/** Strip the [text](/link) markup used in FAQ answers. */
+export const plain = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+
+const provider = { '@type': 'Organization', name: 'Fixura', url: SITE_URL + '/' };
+
+export const breadcrumbLd = (trail: [string, string][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: pageUrl(path) })),
+});
+
+export const faqLd = (items: Faq[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })),
+});
+
+export const serviceLd = ({ name, description, path, items }: { name: string; description: string; path: string; items?: Category['items'] }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  serviceType: name,
+  description,
+  url: pageUrl(path),
+  areaServed: { '@type': 'City', name: 'Dubai' },
+  provider,
+  ...(items
+    ? {
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: name + ' services',
+          itemListElement: items.map((i) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: i.name, description: i.text } })),
+        },
+      }
+    : {}),
+});
+
+export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fixura', url: SITE_URL + '/' });

@@ -1,0 +1,38 @@
+// Site settings: the ONE place for contact details, the website address and reviews.
+// Change a value here, then run `npm run build` again.
+
+/**
+ * Website address, used for canonical, share and search tags, robots.txt and sitemap.xml.
+ * Set NEXT_PUBLIC_SITE_URL in .env.production (see .env.example) to your real domain before launch.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.example.com').replace(/\/+$/, '');
+
+/** Business contact details. Anything left blank shows as "Coming soon" on the Contact page. */
+export const CONTACT = {
+  /** International number with country code, digits only. e.g. '971501234567' */
+  whatsapp: '971552500497',
+  /** As you want it shown and dialled. e.g. '+971 50 123 4567' */
+  phone: '+971 55 250 0497',
+  /** e.g. 'hello@fixura.ae' */
+  email: '',
+  /** e.g. 'Office 12, Al Barsha 1, Dubai' */
+  address: '',
+  /** e.g. 'Mon–Sat, 8am–8pm' */
+  hours: '',
+};
+
+export type Review = { name: string; area?: string; service?: string; text: string };
+
+/**
+ * Customer reviews for the home page. The Reviews section stays hidden while this list is empty.
+ * Only add real reviews you have permission to publish. Example:
+ *   { name: 'Sara K.', area: 'Dubai Marina', service: 'AC servicing', text: 'They found the leak and fixed it.' },
+ */
+export const REVIEWS: Review[] = [];
+
+export const SHARE_IMAGE = {
+  url: '/assets/images/share.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Two technicians fitting an outdoor wall light at a modern villa',
+};
