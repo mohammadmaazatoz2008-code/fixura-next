@@ -3,7 +3,8 @@ import localFont from 'next/font/local';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { IconSprite } from '@/components/Icon';
-import { QuickQuote } from '@/components/QuickQuote';
+import { QuickContact } from '@/components/QuickContact';
+import { FooterQuote } from '@/components/QuickQuote';
 import { QuoteProvider } from '@/components/QuoteProvider';
 import { SITE_URL } from '@/data/site';
 import './globals.css';
@@ -36,8 +37,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <QuoteProvider>
           <Header />
           <main id="main">{children}</main>
-          <QuickQuote />
+          <FooterQuote />
           <Footer />
+          <QuickContact />
         </QuoteProvider>
       </body>
     </html>

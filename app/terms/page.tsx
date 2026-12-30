@@ -9,7 +9,9 @@ export const metadata = pageMetadata({
   description: 'The terms for using the Fixura website and requesting a quote. Draft terms.',
 });
 
-/* DRAFT. Before launch, check with the business (and ideally a lawyer):
+/* DRAFT. When the text is final: remove '/terms' from DRAFT_PAGES in data/site.ts so search engines can list it,
+   take "(Draft)" out of the title and description above, and delete <DraftNote>.
+   Before launch, check with the business (and ideally a lawyer):
    - the legal company name and trade licence to name here
    - payment terms and any deposit
    - cancellation and rescheduling rules

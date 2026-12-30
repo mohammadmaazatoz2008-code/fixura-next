@@ -4,10 +4,15 @@
 /**
  * Website address, used for canonical, share and search tags, robots.txt and sitemap.xml.
  * Set NEXT_PUBLIC_SITE_URL in .env.production (see .env.example) to your real domain before launch.
+ * Until then, builds on Vercel use the project's live address. Other builds fall back to the local address, and `npm run build` prints a warning.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.example.com').replace(/\/+$/, '');
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000')).replace(/\/+$/, '');
 
-/** Business contact details. Anything left blank shows as "Coming soon" on the Contact page. */
+/** Pages that are still drafts: kept out of search results and sitemap.xml. Remove a page here once its text is final. */
+export const DRAFT_PAGES = ['/privacy', '/terms'];
+
+/** Business contact details. Anything left blank is hidden on the website. */
 export const CONTACT = {
   /** International number with country code, digits only. e.g. '971501234567' */
   whatsapp: '971552500497',

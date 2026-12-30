@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { useQuote, type QuoteRequest } from './QuoteProvider';
 
-/** A button that opens the quote form, optionally with a service chosen. */
+/** A button that opens the booking form, optionally with a service chosen. */
 export function QuoteButton({
   quote,
   urgent,

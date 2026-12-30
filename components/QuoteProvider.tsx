@@ -11,7 +11,7 @@ import { CONTACT } from '@/data/site';
 import { PHONE_ERROR, uaePhone } from '@/lib/phone';
 import { QUOTE_GROUPS, choiceFor, isUrgentChoice, serviceLabel } from '@/lib/quote';
 
-/** What a "Get a quote" button can pass to the form. */
+/** What a "Book now" button can pass to the form. */
 export type QuoteRequest = {
   /** A quote-form value ("plumbing/emergency") or a card key ("villa"). */
   key?: string;
@@ -149,7 +149,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
     setMessage(
       [
         ...(form.urgent ? ['URGENT REQUEST', ''] : []),
-        'Hello Fixura, I’d like a quote.',
+        'Hello Fixura, I’d like to book a service.',
         '',
         'Service: ' + serviceLabel(form.service),
         'Property: ' + form.property,
@@ -182,7 +182,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
   const wa = CONTACT.whatsapp.replace(/\D/g, '');
   const email = CONTACT.email.trim();
   const encoded = encodeURIComponent(message);
-  const subject = encodeURIComponent((form.urgent ? 'URGENT: ' : '') + 'Fixura quote request — ' + serviceLabel(form.service));
+  const subject = encodeURIComponent((form.urgent ? 'URGENT: ' : '') + 'Fixura booking request — ' + serviceLabel(form.service));
   const card = detailKey ? CARDS[detailKey.key] : null;
   const ctx = useMemo(() => ({ openQuote, openDetail }), [openQuote, openDetail]);
 
@@ -221,7 +221,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
               </ul>
               <button className="btn btn-ink w-full" onClick={() => openQuote({ key: detailKey.key, example: detailKey.example })}>
                 <Icon name="chat" />
-                Get a quote
+                Book now
               </button>
               {card.page.split('#')[0] !== pathname && (
                 <Link href={card.page} className="btn btn-outline mt-3 w-full" onClick={() => detailRef.current?.close()}>
@@ -235,11 +235,11 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
       </dialog>
 
       <dialog ref={quoteRef} onClick={closeOnBackdrop} aria-labelledby="form-title" className="sheet">
-        <button className="close-btn" onClick={() => quoteRef.current?.close()} aria-label="Close quote request">
+        <button className="close-btn" onClick={() => quoteRef.current?.close()} aria-label="Close booking request">
           <Icon name="close" />
         </button>
         <div className="sheet-body">
-          <Eyebrow className="mb-7 md:mb-4">Get a quote</Eyebrow>
+          <Eyebrow className="mb-7 md:mb-4">Book a service</Eyebrow>
           <h2 id="form-title" className="mb-6 text-[clamp(2rem,8.9vw,2.64rem)] leading-[1.06] tracking-[-0.029em] md:text-[clamp(2.38rem,3.32vw,3rem)]">
             {view === 'form' ? (
               <>
@@ -268,7 +268,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
                 ))}
               </select>
             </label>
-            <div className="grid grid-cols-1 gap-2.5 xs:grid-cols-2 md:gap-3">
+            <div className="grid grid-cols-1 gap-x-2.5 gap-y-[1.12rem] xs:grid-cols-2 md:gap-x-3">
               <label className="field-label min-w-0">
                 Property type
                 <select name="property" required className="field" value={form.property} onChange={(e) => set('property', e.target.value)}>
@@ -322,7 +322,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
               />
               <span>This is urgent</span>
             </label>
-            <div className="grid grid-cols-1 gap-2.5 xs:grid-cols-2 md:gap-3">
+            <div className="grid grid-cols-1 gap-x-2.5 gap-y-[1.12rem] xs:grid-cols-2 md:gap-x-3">
               <label className="field-label min-w-0">
                 <span>
                   Preferred date <span className="text-[0.92em] font-[450] text-muted">(optional)</span>
@@ -341,7 +341,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
                 </select>
               </label>
             </div>
-            <div className="grid grid-cols-1 gap-2.5 xs:grid-cols-2 md:gap-3">
+            <div className="grid grid-cols-1 gap-x-2.5 gap-y-[1.12rem] xs:grid-cols-2 md:gap-x-3">
               <label className="field-label min-w-0">
                 Your name
                 <input
@@ -387,9 +387,11 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
             <p id="phone-help" className="-mt-2 text-[0.9rem] leading-[1.45]">
               UAE mobile or landline, e.g. 050 123 4567 or +971 4 123 4567.
             </p>
-            <button className="btn btn-ink w-full" type="submit">
-              Review request
-            </button>
+            <div className="sheet-action flex">
+              <button className="btn btn-ink w-full" type="submit">
+                Review request
+              </button>
+            </div>
             <p className="text-[0.95rem] leading-normal">Your details stay on this device until you choose how to share them.</p>
           </form>
 

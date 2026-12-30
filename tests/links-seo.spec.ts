@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { CONTACT, DRAFT_PAGES } from '../data/site';
 import { PAGES } from './pages';
 
 test.describe('links and search tags', () => {
@@ -34,11 +35,16 @@ test.describe('links and search tags', () => {
       const tags = await page.evaluate(() => ({
         canonical: document.querySelector('link[rel=canonical]')?.getAttribute('href'),
         ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute('content'),
+        robots: document.querySelector('meta[name=robots]')?.getAttribute('content'),
         twitter: document.querySelector('meta[name="twitter:card"]')?.getAttribute('content'),
         title: document.title,
         jsonld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent || ''),
       }));
-      expect(tags.canonical, path).toMatch(/^https?:\/\//);
+      if (DRAFT_PAGES.includes(path)) expect(tags.robots, path).toContain('noindex');
+      else {
+        expect(tags.canonical, path).toMatch(/^https?:\/\//);
+        expect(tags.robots ?? '', path).not.toContain('noindex');
+      }
       expect(tags.ogImage, path).toMatch(/\/assets\/images\/share\.jpg$/);
       expect(tags.twitter, path).toBe('summary_large_image');
       expect(tags.title.length, path).toBeGreaterThan(10);
@@ -49,9 +55,17 @@ test.describe('links and search tags', () => {
 
   test('sitemap and robots', async ({ request }) => {
     const sitemap = await (await request.get('/sitemap.xml')).text();
-    expect(sitemap.match(/<loc>/g)?.length).toBe(PAGES.length);
+    expect(sitemap.match(/<loc>/g)?.length).toBe(PAGES.length - DRAFT_PAGES.length);
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toContain('Sitemap:');
+  });
+
+  test('blank contact details are hidden', async ({ page }) => {
+    await page.goto('/contact');
+    await expect(page.locator('main')).not.toContainText('Coming soon');
+    await expect(page.locator('main')).toContainText('Not sure which service you need?');
+    await expect(page.locator('#contact-cards article')).toHaveCount([CONTACT.whatsapp, CONTACT.phone, CONTACT.email, CONTACT.address].filter(Boolean).length);
+    await expect(page.locator('#contact-hours')).toHaveCount(CONTACT.hours ? 1 : 0);
   });
 
   test('unknown pages show the 404 page', async ({ page }) => {

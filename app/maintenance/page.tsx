@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import { CtaBanner } from '@/components/CtaBanner';
 import { Hero, heroButton } from '@/components/Hero';
 import { Icon } from '@/components/Icon';
 import { ServiceRows, type Row } from '@/components/PageParts';
-import { FaqSection, MoreServices, Process } from '@/components/Sections';
+import { Band, FaqSection, Highlights, MoreServices, Process } from '@/components/Sections';
 import { ServicesBrowser } from '@/components/ServicesBrowser';
-import { Eyebrow, JsonLd, SideNote, SplitHeading } from '@/components/ui';
-import { DEFAULT_PROCESS, MAINTENANCE_FAQ } from '@/data/content';
+import { JsonLd } from '@/components/ui';
+import { CTA, DEFAULT_PROCESS, HIGHLIGHTS, MAINTENANCE_FAQ } from '@/data/content';
 import { breadcrumbLd, faqLd, pageMetadata, serviceLd } from '@/lib/seo';
 
 const description = 'AC servicing, plumbing, electrical work, appliance and handyman repairs for apartments, villas and offices across Dubai.';
@@ -13,6 +14,7 @@ export const metadata = pageMetadata({ path: '/maintenance', title: 'Maintenance
 
 const ROWS: Row[] = [
   {
+    icon: 'ac',
     photo: 'care',
     alt: 'Technician servicing a split AC unit',
     eyebrow: 'AC services',
@@ -20,10 +22,11 @@ const ROWS: Row[] = [
     accent: 'all year.',
     text: 'Servicing, repairs, cooling faults, water leaks and duct cleaning for split and ducted AC.',
     quote: 'cooling',
-    button: 'Get an AC quote',
+    button: 'Book an AC service',
     link: ['/ac-services', 'See all AC services'],
   },
   {
+    icon: 'drop',
     photo: 'plumbing',
     alt: 'Plumber repairing pipes under a basin',
     eyebrow: 'Plumbing',
@@ -36,11 +39,12 @@ const ROWS: Row[] = [
       ['Drains & heaters', 'Blocked sinks and drains, water heater repairs.'],
     ],
     quote: 'plumbing',
-    button: 'Get a plumbing quote',
+    button: 'Book a plumbing service',
     link: ['/plumbing', 'See all plumbing services'],
     flip: true,
   },
   {
+    icon: 'bolt',
     photo: 'electrical',
     alt: 'Electrician fitting a pendant light',
     eyebrow: 'Electrical work',
@@ -53,10 +57,11 @@ const ROWS: Row[] = [
       ['Fault finding', 'Fault and circuit checks to make it safe.'],
     ],
     quote: 'electrical',
-    button: 'Get an electrical quote',
+    button: 'Book an electrical service',
     link: ['/electrical', 'See all electrical services'],
   },
   {
+    icon: 'tool',
     photo: 'joinery',
     alt: 'Handyman fitting the hinge of a kitchen cabinet door',
     eyebrow: 'Handyman repairs',
@@ -69,7 +74,7 @@ const ROWS: Row[] = [
       ['Finishing', 'Painting, plaster, TV mounting and tile touch-ups.'],
     ],
     quote: 'repairs',
-    button: 'Get a handyman quote',
+    button: 'Book a handyman',
     link: ['/repair-list', 'Build a repair list'],
     flip: true,
   },
@@ -97,7 +102,7 @@ export default function MaintenancePage() {
         accent="running smoothly."
         text="AC servicing, plumbing, electrical faults, appliance and handyman jobs for apartments, villas and offices across Dubai."
         quote=""
-        action="Get a repair quote"
+        action="Book a repair"
         second={
           <Link className={`${heroButton} btn-glass`} href="/repair-list">
             <Icon name="quote" />
@@ -105,29 +110,29 @@ export default function MaintenancePage() {
           </Link>
         }
       />
-      <section id="services" className="wrap py-section">
-        <Eyebrow>Our repair services</Eyebrow>
-        <SplitHeading
-          title={
-            <>
-              What we <em>fix.</em>
-            </>
-          }
-        >
-          <SideNote>
+      <Highlights items={HIGHLIGHTS.maintenance} className="bg-sand" />
+      <Band
+        id="services"
+        eyebrow="Our repair services"
+        heading={['What we', 'fix.']}
+        intro={
+          <>
             Choose a service to see what’s included, or{' '}
             <Link className="inline-link" href="/repair-list">
               list several jobs
             </Link>{' '}
             in one request.
-          </SideNote>
-        </SplitHeading>
-        <div className="mt-[clamp(2rem,3.4vw,3.4rem)]">
+          </>
+        }
+      >
+        <div className="mt-[clamp(1.8rem,3vw,3rem)]">
           <ServicesBrowser tabs={false} />
         </div>
-      </section>
+      </Band>
       <ServiceRows rows={ROWS} />
       <Process heading={DEFAULT_PROCESS.heading} steps={DEFAULT_PROCESS.steps} />
+      {/* Not on phones: the booking form below does the same job */}
+      <CtaBanner content={CTA.maintenance} button="Book a repair" className="pt-section max-md:hidden" />
       <FaqSection items={MAINTENANCE_FAQ} />
       <MoreServices />
     </>

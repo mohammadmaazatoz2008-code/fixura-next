@@ -2,13 +2,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from './Icon';
 import { CATEGORIES } from '@/data/services';
+import { CONTACT, PHONE_URL, WHATSAPP_URL } from '@/data/site';
 
 const footLink =
   'flex min-h-11 items-center text-[0.96rem] tracking-[-0.015em] text-[#e0e1dc] hover:text-white hover:underline hover:underline-offset-4 md:text-base xl:min-h-0';
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-paper">
+    <footer className="bg-ink pb-[calc(var(--quick-bar)+4.75rem)] text-paper">
       <div className="wrap">
         <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] gap-x-5 gap-y-10 py-12 md:grid-cols-[1.4fr_1fr_0.75fr] md:gap-8 xl:grid-cols-[2fr_1fr_0.65fr] xl:gap-[2.6rem] xl:py-[4.5rem]">
           <div className="col-span-full flex flex-col items-start md:col-span-1">
@@ -20,6 +21,18 @@ export function Footer() {
               <Icon name="place" className="size-[1.1rem] text-orange" />
               Dubai, United Arab Emirates
             </span>
+            {PHONE_URL && (
+              <a href={PHONE_URL} className={`${footLink} mt-1.5 gap-2 md:hidden`}>
+                <Icon name="phone" className="size-[1.1rem] text-orange" />
+                {CONTACT.phone}
+              </a>
+            )}
+            {WHATSAPP_URL && (
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`${footLink} gap-2 md:hidden`}>
+                <Icon name="chat" className="size-[1.1rem] text-orange" />
+                Chat on WhatsApp
+              </a>
+            )}
           </div>
           <div className="flex flex-col items-start md:grid md:grid-cols-[repeat(2,max-content)] md:content-start md:gap-x-9 md:gap-y-[0.68rem]">
             <h3 className="col-span-full mb-1 text-[1.1rem] font-[610] tracking-[-0.02em] md:mb-2.5">Services</h3>
@@ -35,12 +48,12 @@ export function Footer() {
           <div className="flex flex-col items-start md:gap-[0.68rem]">
             <h3 className="mb-1 text-[1.1rem] font-[610] tracking-[-0.02em] md:mb-2.5">Explore</h3>
             {[
-              ['/get-a-quote', 'Get a quote'],
+              ['/get-a-quote', 'Book a service'],
               ['/#rooms', 'Find by room'],
               ['/repair-list', 'Build a repair list'],
               ['/#projects', 'Projects'],
               ['/#process', 'How it works'],
-              ['/#faq', 'FAQs'],
+              ['/faq', 'FAQs'],
               ['/about', 'About us'],
               ['/contact', 'Contact us'],
             ].map(([href, label]) =>

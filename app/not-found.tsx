@@ -14,7 +14,7 @@ export default function NotFound() {
   return (
     <>
       <TextHero label="Error 404" title="Page" accent="not found." text="The page may have moved, or the link may be wrong. Try one of these instead." />
-      <section className="wrap flex flex-wrap gap-3 pt-[clamp(2rem,3vw,3rem)]">
+      <section className="wrap flex flex-wrap gap-3 py-[clamp(2rem,3vw,3rem)]">
         <Link className="btn btn-ink" href="/">
           <Icon name="house" />
           Go to the home page

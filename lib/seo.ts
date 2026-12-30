@@ -1,26 +1,16 @@
 import type { Metadata } from 'next';
-import { SHARE_IMAGE, SITE_URL } from '@/data/site';
+import { DRAFT_PAGES, SHARE_IMAGE, SITE_URL } from '@/data/site';
 import type { Category, Faq } from '@/data/services';
 
 export const pageUrl = (path: string) => SITE_URL + (path === '/' ? '/' : path);
 
-/** Title, description, canonical, Open Graph and Twitter tags for one page. */
-export function pageMetadata({
-  path,
-  title,
-  description,
-  noindex,
-}: {
-  path: string;
-  title: string;
-  description: string;
-  noindex?: boolean;
-}): Metadata {
+/** Title, description, canonical, Open Graph and Twitter tags for one page. Draft pages get "noindex" instead of a canonical. */
+export function pageMetadata({ path, title, description }: { path: string; title: string; description: string }): Metadata {
   const image = { url: SHARE_IMAGE.url, width: SHARE_IMAGE.width, height: SHARE_IMAGE.height, alt: SHARE_IMAGE.alt };
   return {
     title: { absolute: title },
     description,
-    ...(noindex ? { robots: { index: false } } : { alternates: { canonical: path } }),
+    ...(DRAFT_PAGES.includes(path) ? { robots: { index: false } } : { alternates: { canonical: path } }),
     openGraph: { type: 'website', siteName: 'Fixura', locale: 'en_AE', title, description, url: path, images: [image] },
     twitter: { card: 'summary_large_image', title, description, images: [SHARE_IMAGE.url] },
   };

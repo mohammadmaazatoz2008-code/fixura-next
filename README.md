@@ -14,24 +14,24 @@ It builds to plain HTML/CSS/JS files (a static export), hosted on Cloudflare Pag
 | `npm test` | Run all checks against the built site (build first) |
 | `npm run lint` | Check the code |
 
-`npm test` uses the Chrome installed on this computer. It checks every page on phone (390px), tablet (768px) and desktop (1320px):
+`npm test` uses the Chrome installed on this computer. It checks every page on a small phone (320px), phone (390px), sideways phone (844 × 390), tablet (768px) and desktop (1320px):
 
 - no sideways scrolling, no errors, no missing files and no duplicate ids
 - 44px tap targets on phones and tablets
 - every internal link and `#anchor`
 - search and share tags, `sitemap.xml` and `robots.txt`
-- the quote form with empty, wrong and correct details, up to the review screen. Nothing is ever sent.
+- the booking form with empty, wrong and correct details, up to the review screen. Nothing is ever sent.
 - the repair list, the menu, the room finder, the service names and the contact details
 
 ## Where to change things
 
 | What | File |
 | --- | --- |
-| Phone, WhatsApp, email, address, hours | `data/site.ts` (`CONTACT`) |
+| Phone, WhatsApp, email, address, hours (a blank one is hidden) | `data/site.ts` (`CONTACT`) |
 | Customer reviews (the section stays hidden while empty) | `data/site.ts` (`REVIEWS`) |
 | Website address for search and share tags | `.env.production` (see `.env.example`) |
 | Services, service pages, menu, footer, quote-form options | `data/services.ts` |
-| Home cards, room finder, CCTV planner, Get a quote page text, before/after, FAQs, steps, repair-list jobs | `data/content.ts` |
+| Home cards, room finder, highlights bars, CCTV extras and planner, Booking page (`/get-a-quote`) text, "Book a service" banners (a service's own is `cta` in `data/services.ts`), before/after, FAQs, steps, repair-list jobs | `data/content.ts` |
 | Colours, fonts, breakpoints, shared styles | `app/globals.css` |
 | Icons | `components/icons.ts` |
 | Images | `public/assets/images/` |
@@ -40,7 +40,7 @@ After a change, run `npm run build` (and `npm test`), then deploy.
 
 ### Services
 
-Each category in `data/services.ts` becomes a page at `/<slug>`, a column in the Services menu (first 5 items, then "View all"), a footer link, an "All services" chip and a group in the quote form. The quote-form value of a whole category is its `key`; for one service it is `key/id`. An item with `urgent: true` ticks "This is urgent" when its quote button is pressed.
+Each category in `data/services.ts` becomes a page at `/<slug>`, a column in the Services menu (first 5 items, then "View all"), a footer link, an "All services" chip and a group in the booking form. The quote-form value of a whole category is its `key`; for one service it is `key/id`. An item with `urgent: true` ticks "This is urgent" when its quote button is pressed.
 
 ### Before/after images
 
@@ -54,11 +54,19 @@ These are labelled "Project concepts". To use real photos, replace each pair at 
 
 The text for each project is in `PROJECTS` in `data/content.ts`. The Appliance repair page uses `kitchen.webp` as a stand-in banner.
 
+### Page design
+
+Every page uses the same sections from `components/Sections.tsx`: the white highlights bar under the banner, cards with orange icon badges, "What's included" with two photos, numbered steps, FAQs with the "Rather talk to us?" card, and photo cards for other services. Change a section there and every page follows.
+
+- For a service page, the highlights bar and the "What's included" checklist and photos are `highlights` and `included` in `data/services.ts`.
+- For the other pages, the highlights bar is `HIGHLIGHTS` in `data/content.ts`.
+- The CCTV page also has "Why install CCTV" and sliding photos (`CCTV_BENEFITS` and `CCTV_GALLERY` in `data/content.ts`). The sliding photos are example spaces, not finished CCTV jobs. Swap in photos of your own installations when you have them.
+
 ## Before launch
 
-1. Copy `.env.example` to `.env.production` and set `NEXT_PUBLIC_SITE_URL` to your real domain.
-2. Fill in the email, address and hours in `data/site.ts`.
-3. Check the draft Privacy and Terms pages. The checklist is in a comment at the top of `app/privacy/page.tsx` and `app/terms/page.tsx`.
+1. Copy `.env.example` to `.env.production` and set `NEXT_PUBLIC_SITE_URL` to your real domain. `npm run build` prints a warning until you do.
+2. Fill in the email, address and hours in `data/site.ts`. They stay hidden while blank.
+3. Finish the draft Privacy and Terms pages, then remove them from `DRAFT_PAGES` in `data/site.ts` so search engines can list them. The checklist is in a comment at the top of `app/privacy/page.tsx` and `app/terms/page.tsx`.
 4. Add only verifiable company facts to `app/about/page.tsx`.
 
 ## Deploy (Cloudflare Pages)

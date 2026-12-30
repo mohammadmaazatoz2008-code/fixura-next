@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { PAGES } from './pages';
 
-// Every page, on phone, tablet and desktop: no sideways scrolling, no errors, no failed files,
+// Every page, on small phone, phone, sideways phone, tablet and desktop: no sideways scrolling, no errors, no failed files,
 // no duplicate ids, and (on phones and tablets) buttons and links at least 44px tall.
 for (const path of [...PAGES, '/this-page-does-not-exist']) {
   test(`layout ${path}`, async ({ page }, info) => {
@@ -39,3 +39,20 @@ for (const path of [...PAGES, '/this-page-does-not-exist']) {
     if (info.project.name !== 'desktop') expect(result.small, 'tap targets under 44px').toEqual([]);
   });
 }
+
+// The main button in the photo banner must be on screen without scrolling and clear of the Call / WhatsApp bar, on a phone held sideways
+// and on an upright iPhone with Safari's toolbars showing (390 × 664).
+test('banner button is visible without scrolling', async ({ page }, info) => {
+  test.skip(!['landscape', 'phone'].includes(info.project.name), 'phones only');
+  if (info.project.name === 'phone') await page.setViewportSize({ width: 390, height: 664 });
+  for (const path of PAGES) {
+    await page.goto(path);
+    const button = page.locator('#top .btn-orange').filter({ visible: true });
+    if (!(await button.count())) continue;
+    await expect(button, path).toBeInViewport({ ratio: 1 });
+    const bar = page.getByRole('navigation', { name: 'Quick contact' });
+    if (!(await bar.isVisible())) continue;
+    const box = (await button.boundingBox())!;
+    expect(box.y + box.height, path).toBeLessThanOrEqual((await bar.boundingBox())!.y);
+  }
+});

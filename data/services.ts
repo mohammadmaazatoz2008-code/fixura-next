@@ -1,14 +1,20 @@
 // The service catalogue. Every service page, the Services menu, the footer, the home page
-// "All services" strip, the quote form and the sitemap are built from this list.
+// "All services" strip, the booking form and the sitemap are built from this list.
 // The quote-form value of a whole category is its `key`; for one service it is `key/id`.
 // The first 5 items of each category show in the Services menu, then "View all".
 // In FAQ answers, [text](/page) becomes a link.
+import type { PhotoName } from './content';
 import type { IconName } from '@/components/Icon';
+import type { Shot } from './content';
 
 export type ServiceItem = { id: string; name: string; icon: IconName; text: string; urgent?: boolean };
 export type Step = { icon: IconName; title: string; text: string };
 export type Faq = { q: string; a: string };
 export type Photo = { src: string; width: number; height: number; position?: string; fit?: 'below-nav' };
+/** One of the three points in the white bar under a page banner. */
+export type Highlight = { icon: IconName; title: string; text: string };
+/** "What's included": a large and a small photo beside a checklist. */
+export type Included = { photos: [Shot, Shot]; heading: [string, string]; text: string; points: string[] };
 export type Category = {
   slug: string;
   name: string;
@@ -23,9 +29,15 @@ export type Category = {
   quoteWord: string;
   listLabel?: string;
   heading: [string, string];
-  second?: 'projects' | 'planner';
+  second?: 'projects' | 'call';
   items: ServiceItem[];
+  highlights: Highlight[];
+  included: Included;
+  /** Photo behind the "Don't see your job?" card. Uses `photo` when left out. */
+  jobPhoto?: Photo;
   process?: { heading: [string, string]; steps: Step[] };
+  /** The photo banner above the FAQs. */
+  cta: { photo: PhotoName; alt: string; heading: [string, string]; text: string };
   faq: Faq[];
 };
 
@@ -50,12 +62,59 @@ export const CATEGORIES: Category[] = [
       "accent": "Let’s find out why.",
       "text": "Split and ducted AC servicing, repairs, cooling faults, water leaks and duct cleaning for homes and offices in Dubai."
     },
+    "jobPhoto": {
+      "src": "/assets/images/ac-duct.webp",
+      "width": 580,
+      "height": 380
+    },
     "quoteWord": "an AC",
     "listLabel": "All AC services",
     "heading": [
       "What we",
       "service."
     ],
+    "highlights": [
+      {
+        "icon": "ac",
+        "title": "Split & ducted units",
+        "text": "Tell us how many you have."
+      },
+      {
+        "icon": "thermo",
+        "title": "Cooling, leaks & ducts",
+        "text": "Servicing and repairs."
+      },
+      {
+        "icon": "quote",
+        "title": "Price agreed first",
+        "text": "Confirmed before any work starts."
+      }
+    ],
+    "included": {
+      "photos": [
+        {
+          "photo": "care",
+          "alt": "Technician checking the filter of a wall-mounted AC unit",
+          "position": "84% center"
+        },
+        {
+          "photo": "acUnit",
+          "alt": "Living room with a split AC unit on the wall"
+        }
+      ],
+      "heading": [
+        "Cool air,",
+        "without the guesswork."
+      ],
+      "text": "Tell us which rooms feel warm and what you’ve noticed. We check the unit, explain the fault and agree on the work with you.",
+      "points": [
+        "Filters, coils, drain lines and fans cleaned and checked.",
+        "Leaks checked at the drain line, tray and filter.",
+        "Split and ducted systems in homes and offices.",
+        "Several units looked at in one visit.",
+        "Price confirmed with you before any work starts."
+      ]
+    },
     "items": [
       {
         "id": "servicing",
@@ -88,6 +147,15 @@ export const CATEGORIES: Category[] = [
         "text": "Duct and grille cleaning to help the air flow freely."
       }
     ],
+    "cta": {
+      "photo": "care",
+      "alt": "Technician checking the filter of a wall-mounted AC unit",
+      "heading": [
+        "Room still",
+        "too warm?"
+      ],
+      "text": "Tell us how many units you have and what you’ve noticed. We’ll confirm the price before any work starts."
+    },
     "faq": [
       {
         "q": "How often should my AC be serviced?",
@@ -102,8 +170,12 @@ export const CATEGORIES: Category[] = [
         "a": "Yes. Tell us how many indoor units you have, the type and the brand if you know it."
       },
       {
-        "q": "What should I include in my request?",
+        "q": "What should I include in an AC request?",
         "a": "The number of units, which rooms they cool and what you’ve noticed, such as warm air, noise or water. A photo of the unit’s label helps."
+      },
+      {
+        "q": "How much does AC servicing cost?",
+        "a": "It depends on how many units you have, whether they are split or ducted, and what needs doing. Send us those details and we’ll confirm the price before any work starts."
       }
     ]
   },
@@ -131,6 +203,49 @@ export const CATEGORIES: Category[] = [
       "What we",
       "fix."
     ],
+    "highlights": [
+      {
+        "icon": "alert",
+        "title": "Urgent jobs flagged",
+        "text": "Tick “This is urgent” in the form."
+      },
+      {
+        "icon": "drop",
+        "title": "Leaks traced",
+        "text": "We fix the cause, not the symptom."
+      },
+      {
+        "icon": "quote",
+        "title": "Price agreed first",
+        "text": "Confirmed before any work starts."
+      }
+    ],
+    "included": {
+      "photos": [
+        {
+          "photo": "basin",
+          "alt": "Plumber repairing the pipes under a basin",
+          "position": "90% center"
+        },
+        {
+          "photo": "plumbing",
+          "alt": "Tightening a pipe fitting under a basin",
+          "position": "center 75%"
+        }
+      ],
+      "heading": [
+        "The cause fixed,",
+        "not just the drip."
+      ],
+      "text": "A dripping mixer, a slow drain and a leaking supply pipe need different fixes. We trace the fault first, then repair it.",
+      "points": [
+        "Leaks traced to the source before we repair.",
+        "Blocked sinks, showers, toilets and floor drains cleared.",
+        "Fixtures you’ve already bought fitted, once we’ve checked the model.",
+        "Water heaters, pumps and tanks repaired or replaced.",
+        "Water flow checked after the repair."
+      ]
+    },
     "items": [
       {
         "id": "emergency",
@@ -188,10 +303,19 @@ export const CATEGORIES: Category[] = [
         "text": "Bath tubs installed or replaced, resealed and checked for leaks."
       }
     ],
+    "cta": {
+      "photo": "bookPlumbing",
+      "alt": "Plumber tightening the pipe under a bathroom basin",
+      "heading": [
+        "Leak or",
+        "blocked drain?"
+      ],
+      "text": "Tell us where the water is coming from and add a photo if you can. We’ll confirm the price before any work starts."
+    },
     "faq": [
       {
         "q": "What counts as an emergency?",
-        "a": "Burst pipes, major leaks, no water, or an overflowing toilet or drain. Tick “This is urgent” in the quote form so we see it first."
+        "a": "Burst pipes, major leaks, no water, or an overflowing toilet or drain. Tick “This is urgent” in the booking form so we see it first."
       },
       {
         "q": "Can you find a hidden leak?",
@@ -200,6 +324,14 @@ export const CATEGORIES: Category[] = [
       {
         "q": "Can you fit a fixture I’ve already bought?",
         "a": "Usually, yes. Tell us the model, or attach a photo to your message, so we can confirm the fittings needed."
+      },
+      {
+        "q": "How much will a plumbing repair cost?",
+        "a": "It depends on the fault, the parts and how easy the pipes are to reach. We’ll confirm the price with you before any work starts."
+      },
+      {
+        "q": "What should I do while I wait?",
+        "a": "Close the valve nearest the leak, or the main water valve if you can’t find it. Keep water away from sockets and move anything that could be damaged."
       }
     ]
   },
@@ -227,6 +359,49 @@ export const CATEGORIES: Category[] = [
       "What we",
       "wire."
     ],
+    "highlights": [
+      {
+        "icon": "bolt",
+        "title": "Faults traced",
+        "text": "Tripping breakers made safe."
+      },
+      {
+        "icon": "bulb",
+        "title": "Lights & fans",
+        "text": "Indoors, outdoors and in the garden."
+      },
+      {
+        "icon": "quote",
+        "title": "Price agreed first",
+        "text": "Confirmed before any work starts."
+      }
+    ],
+    "included": {
+      "photos": [
+        {
+          "photo": "wiring",
+          "alt": "Electrician working on a wall socket",
+          "position": "90% center"
+        },
+        {
+          "photo": "electrical",
+          "alt": "Electrician fitting a globe pendant light",
+          "position": "center 45%"
+        }
+      ],
+      "heading": [
+        "From one socket",
+        "to full rewiring."
+      ],
+      "text": "From one flickering light to a room that needs new fittings, we check the installation and identify the work your space needs.",
+      "points": [
+        "Tripping breakers and short circuits traced and made safe.",
+        "Circuits checked before new sockets or lights are added.",
+        "Chandeliers assembled, hung and connected.",
+        "Old or damaged wiring and circuits replaced.",
+        "Price confirmed with you before any work starts."
+      ]
+    },
     "items": [
       {
         "id": "short-circuit",
@@ -259,6 +434,15 @@ export const CATEGORIES: Category[] = [
         "text": "Old or damaged wiring and circuits replaced."
       }
     ],
+    "cta": {
+      "photo": "bookElectrical",
+      "alt": "Electrician on a ladder wiring a ceiling light",
+      "heading": [
+        "Power",
+        "playing up?"
+      ],
+      "text": "Tell us what trips, flickers or needs fitting. We’ll confirm the price before any work starts."
+    },
     "faq": [
       {
         "q": "My breaker keeps tripping. What should I do?",
@@ -271,6 +455,14 @@ export const CATEGORIES: Category[] = [
       {
         "q": "Can you add new sockets or lights?",
         "a": "Yes. Tell us where you want them and we’ll check the circuit can take the extra load."
+      },
+      {
+        "q": "How much will electrical work cost?",
+        "a": "It depends on the fault, the number of fittings and access to the wiring. We’ll confirm the price with you before any work starts."
+      },
+      {
+        "q": "I can smell burning from a socket. What should I do?",
+        "a": "Don’t touch the socket. If you can do it safely, switch the power off at the main board and keep away. If you see smoke or fire, call Dubai Civil Defence on 997."
       }
     ]
   },
@@ -300,6 +492,48 @@ export const CATEGORIES: Category[] = [
       "What we",
       "repair."
     ],
+    "highlights": [
+      {
+        "icon": "washer",
+        "title": "Washing machines",
+        "text": "Not spinning, draining or starting."
+      },
+      {
+        "icon": "fridge",
+        "title": "Fridges & freezers",
+        "text": "Not cooling, leaking or noisy."
+      },
+      {
+        "icon": "quote",
+        "title": "Parts agreed first",
+        "text": "Price confirmed before we order."
+      }
+    ],
+    "included": {
+      "photos": [
+        {
+          "photo": "kitchen",
+          "alt": "Kitchen with a marble island and walnut cabinets",
+          "position": "40% center"
+        },
+        {
+          "photo": "oldKitchen",
+          "alt": "Kitchen with a built-in oven and timber cupboards",
+          "position": "14% center"
+        }
+      ],
+      "heading": [
+        "Repair it",
+        "or replace it?"
+      ],
+      "text": "We tell you what’s wrong and what the repair involves, so you can decide whether the appliance is worth keeping.",
+      "points": [
+        "Brand and model checked before we arrange a visit.",
+        "Washing machines that won’t spin, drain, fill or start.",
+        "Fridges and freezers that aren’t cooling or are leaking.",
+        "Parts and price confirmed with you before ordering."
+      ]
+    },
     "items": [
       {
         "id": "washing-machine",
@@ -314,6 +548,15 @@ export const CATEGORIES: Category[] = [
         "text": "Fridges and freezers that aren’t cooling, are leaking water or have become noisy."
       }
     ],
+    "cta": {
+      "photo": "bookKitchen",
+      "alt": "Kitchen with built-in ovens, walnut cabinets and a marble island",
+      "heading": [
+        "Machine",
+        "stopped working?"
+      ],
+      "text": "Send us the brand, the model and what’s wrong. We’ll confirm the price before any work starts."
+    },
     "faq": [
       {
         "q": "Which brands do you repair?",
@@ -328,8 +571,12 @@ export const CATEGORIES: Category[] = [
         "a": "We’ll tell you what’s wrong and what the repair involves, so you can decide whether to repair or replace it."
       },
       {
-        "q": "Do you bring the parts?",
+        "q": "Do you supply appliance parts?",
         "a": "If a part needs replacing, we’ll confirm the part and the price with you before ordering it."
+      },
+      {
+        "q": "How much will a repair cost?",
+        "a": "It depends on the fault and the price of any part. We’ll confirm both with you before we order parts or start work."
       }
     ]
   },
@@ -357,6 +604,49 @@ export const CATEGORIES: Category[] = [
       "What we",
       "paint."
     ],
+    "highlights": [
+      {
+        "icon": "roller",
+        "title": "Inside & outside",
+        "text": "Rooms, facades and boundary walls."
+      },
+      {
+        "icon": "clock",
+        "title": "Planned around you",
+        "text": "Building hours and opening hours."
+      },
+      {
+        "icon": "quote",
+        "title": "Price agreed first",
+        "text": "Confirmed before any work starts."
+      }
+    ],
+    "included": {
+      "photos": [
+        {
+          "photo": "painting",
+          "alt": "Painter rolling orange paint onto the outside of a villa",
+          "position": "90% center"
+        },
+        {
+          "photo": "renovation",
+          "alt": "Worker preparing a wall with plaster",
+          "position": "78% center"
+        }
+      ],
+      "heading": [
+        "Good preparation,",
+        "clean edges."
+      ],
+      "text": "Share the number of rooms, their rough sizes and the colours you have in mind. We’ll confirm how furniture and floors will be protected before work starts.",
+      "points": [
+        "Walls, ceilings, doors and trims prepared and masked.",
+        "Cracks, holes and damaged gypsum board repaired first.",
+        "Exterior-grade paint for villa walls and facades.",
+        "Offices and shops painted around your opening hours.",
+        "Clean-up when the painting is finished."
+      ]
+    },
     "items": [
       {
         "id": "interior",
@@ -407,6 +697,15 @@ export const CATEGORIES: Category[] = [
         "text": "Bright colours and feature walls for children’s rooms. Ask about low-odour paint."
       }
     ],
+    "cta": {
+      "photo": "bookPainting",
+      "alt": "Painter rolling fresh paint onto a hallway wall",
+      "heading": [
+        "Ready for a",
+        "fresh coat?"
+      ],
+      "text": "Tell us how many rooms you want painted and their rough sizes. We’ll confirm the price before any work starts."
+    },
     "faq": [
       {
         "q": "Do you supply the paint?",
@@ -419,6 +718,10 @@ export const CATEGORIES: Category[] = [
       {
         "q": "How do I get an accurate quote?",
         "a": "Share the number of rooms and their rough sizes. You can attach photos to your message before you send it. We’ll let you know if a site visit is needed."
+      },
+      {
+        "q": "How long does painting take?",
+        "a": "It depends on the number of rooms, the state of the walls and how many coats they need. We’ll confirm the timing with your quote."
       }
     ]
   },
@@ -446,6 +749,49 @@ export const CATEGORIES: Category[] = [
       "What we",
       "craft."
     ],
+    "highlights": [
+      {
+        "icon": "saw",
+        "title": "Made to measure",
+        "text": "Furniture built for your space."
+      },
+      {
+        "icon": "door",
+        "title": "Repairs too",
+        "text": "Doors, stairs and wooden floors."
+      },
+      {
+        "icon": "quote",
+        "title": "Price agreed first",
+        "text": "Confirmed before any work starts."
+      }
+    ],
+    "included": {
+      "photos": [
+        {
+          "photo": "carpentry",
+          "alt": "Carpenter assembling a desk in an office",
+          "position": "66% center"
+        },
+        {
+          "photo": "joinery",
+          "alt": "Fitting the hinge of a cabinet door",
+          "position": "center 45%"
+        }
+      ],
+      "heading": [
+        "Built to fit,",
+        "or brought back."
+      ],
+      "text": "Share a sketch or measurements and the finish you want. We’ll suggest materials and confirm what’s possible before quoting.",
+      "points": [
+        "Custom furniture made to measure.",
+        "Sticking, sagging or broken doors, hinges and locks fixed.",
+        "Parquet and laminate floors installed, sanded or repaired.",
+        "Partitions and wall panelling for homes, offices and shops.",
+        "Skirting, cornices and architraves fitted."
+      ]
+    },
     "items": [
       {
         "id": "furniture",
@@ -490,6 +836,15 @@ export const CATEGORIES: Category[] = [
         "text": "Skirting, cornices, architraves and decorative mouldings fitted."
       }
     ],
+    "cta": {
+      "photo": "bookCarpentry",
+      "alt": "Carpenter fitting a walnut cabinet door with a drill",
+      "heading": [
+        "Something to",
+        "build or fix?"
+      ],
+      "text": "Send us a photo, a sketch or the measurements. We’ll confirm the price before any work starts."
+    },
     "faq": [
       {
         "q": "Can you make furniture to my design?",
@@ -502,6 +857,10 @@ export const CATEGORIES: Category[] = [
       {
         "q": "How do I get a quote?",
         "a": "Send the measurements and the finish you want. Photos of the space help, so attach them to your message before you send it."
+      },
+      {
+        "q": "How long does custom joinery take?",
+        "a": "It depends on the design, the materials and the finish. We’ll confirm the timing with your quote, before work starts."
       }
     ]
   },
@@ -530,6 +889,49 @@ export const CATEGORIES: Category[] = [
       "build."
     ],
     "second": "projects",
+    "highlights": [
+      {
+        "icon": "house",
+        "title": "Homes & offices",
+        "text": "One room or the whole space."
+      },
+      {
+        "icon": "calendar",
+        "title": "Planned in stages",
+        "text": "Room by room where possible."
+      },
+      {
+        "icon": "quote",
+        "title": "Scope in writing",
+        "text": "With materials and timeline."
+      }
+    ],
+    "included": {
+      "photos": [
+        {
+          "photo": "renovation",
+          "alt": "Worker plastering a wall during a renovation",
+          "position": "78% center"
+        },
+        {
+          "photo": "villa",
+          "alt": "Modern villa beside a pool at dusk",
+          "position": "80% center"
+        }
+      ],
+      "heading": [
+        "One plan,",
+        "start to finish."
+      ],
+      "text": "After a site visit we confirm the scope, materials and timeline in writing. You decide whether to go ahead.",
+      "points": [
+        "Layouts, finishes and lighting planned with you.",
+        "Plumbing and electrical work coordinated with the build.",
+        "Help preparing building or community approvals.",
+        "Room-by-room work, so you can often stay at home.",
+        "Cabinets, tiling, ceilings and waterproofing."
+      ]
+    },
     "items": [
       {
         "id": "villa",
@@ -586,6 +988,15 @@ export const CATEGORIES: Category[] = [
         "text": "Turn a garage into storage, a gym or a workshop, or refresh its floor and lighting."
       }
     ],
+    "cta": {
+      "photo": "bookVilla",
+      "alt": "Modern villa with a pool and palm trees at sunset",
+      "heading": [
+        "Planning",
+        "a new look?"
+      ],
+      "text": "Tell us about the space and what you want to change. We’ll confirm the scope, materials and timeline in writing."
+    },
     "faq": [
       {
         "q": "How do renovation and fit-out differ?",
@@ -602,6 +1013,10 @@ export const CATEGORIES: Category[] = [
       {
         "q": "How is the price worked out?",
         "a": "After a site visit we confirm the scope, materials and timeline in writing. You decide whether to go ahead."
+      },
+      {
+        "q": "How long does a renovation take?",
+        "a": "It depends on the size of the project, the materials and any approvals your building needs. We’ll put the timeline in writing before work starts."
       }
     ]
   },
@@ -629,6 +1044,49 @@ export const CATEGORIES: Category[] = [
       "What we",
       "clean."
     ],
+    "highlights": [
+      {
+        "icon": "sparkle",
+        "title": "One-off or regular",
+        "text": "Weekly, or when you need it."
+      },
+      {
+        "icon": "homes",
+        "title": "Homes & offices",
+        "text": "Apartments, villas and shops."
+      },
+      {
+        "icon": "quote",
+        "title": "Price agreed first",
+        "text": "Confirmed before any work starts."
+      }
+    ],
+    "included": {
+      "photos": [
+        {
+          "photo": "cleaning",
+          "alt": "Cleaner washing tall windows in a living room",
+          "position": "82% center"
+        },
+        {
+          "photo": "kitchen",
+          "alt": "Clean kitchen with a marble island",
+          "position": "55% center"
+        }
+      ],
+      "heading": [
+        "Clean rooms,",
+        "clear plan."
+      ],
+      "text": "Tell us the rooms, the date and any surfaces that need special care. We confirm what’s included before the team arrives.",
+      "points": [
+        "What’s included, the time and the price confirmed first.",
+        "Products and equipment brought if you ask for them.",
+        "Care for surfaces such as marble and wood.",
+        "Window glass, frames and tracks cleaned inside and out.",
+        "A walk-through with the team at the end."
+      ]
+    },
     "items": [
       {
         "id": "house",
@@ -702,6 +1160,15 @@ export const CATEGORIES: Category[] = [
         }
       ]
     },
+    "cta": {
+      "photo": "bookCleaning",
+      "alt": "Two cleaners vacuuming a rug and wiping tall windows",
+      "heading": [
+        "Need it",
+        "spotless?"
+      ],
+      "text": "Tell us the size of your home or office and the date you need. We’ll confirm the price before any work starts."
+    },
     "faq": [
       {
         "q": "Do I need to provide cleaning products?",
@@ -712,8 +1179,12 @@ export const CATEGORIES: Category[] = [
         "a": "Yes. Say how often you’d like a clean, for example weekly, and which days suit you."
       },
       {
-        "q": "What should I include in my request?",
+        "q": "What should I include in a cleaning request?",
         "a": "Your area, property type, the number of rooms and bathrooms, and the date you need. For deep and move-out cleaning, attach a few photos to your message."
+      },
+      {
+        "q": "How much does cleaning cost?",
+        "a": "It depends on the size of the property, the type of clean and how often you need it. We’ll confirm the price before the visit."
       }
     ]
   },
@@ -741,6 +1212,49 @@ export const CATEGORIES: Category[] = [
       "What we",
       "move."
     ],
+    "highlights": [
+      {
+        "icon": "boxopen",
+        "title": "Packing & unpacking",
+        "text": "Boxes packed, labelled and emptied."
+      },
+      {
+        "icon": "truck",
+        "title": "Homes & offices",
+        "text": "From studios to large family homes."
+      },
+      {
+        "icon": "quote",
+        "title": "Price before the day",
+        "text": "Time and price agreed first."
+      }
+    ],
+    "included": {
+      "photos": [
+        {
+          "photo": "moving",
+          "alt": "Movers carrying a wrapped armchair out of a villa",
+          "position": "66% center"
+        },
+        {
+          "photo": "shell",
+          "alt": "Empty office space ready to move into",
+          "position": "20% center"
+        }
+      ],
+      "heading": [
+        "Packed, moved",
+        "and put back."
+      ],
+      "text": "Share where you’re moving from and to, your date and any large or fragile items. We plan the move around them.",
+      "points": [
+        "Fragile items and boxes packed and labelled.",
+        "Beds, wardrobes and tables taken apart and put back together.",
+        "Office moves planned around your business hours.",
+        "Boxes unpacked and packing waste removed.",
+        "Unwanted furniture taken away if you ask."
+      ]
+    },
     "items": [
       {
         "id": "residential",
@@ -808,6 +1322,15 @@ export const CATEGORIES: Category[] = [
         }
       ]
     },
+    "cta": {
+      "photo": "bookMoving",
+      "alt": "Two movers carrying a wrapped sofa to a truck",
+      "heading": [
+        "Got a",
+        "moving date?"
+      ],
+      "text": "Send us the date, both areas and the number of rooms. We’ll agree on the time and price before the day."
+    },
     "faq": [
       {
         "q": "How far ahead should I book?",
@@ -820,6 +1343,14 @@ export const CATEGORIES: Category[] = [
       {
         "q": "Do you take away old furniture?",
         "a": "Yes. Ask for disposal and list the items you no longer need."
+      },
+      {
+        "q": "How much does moving cost?",
+        "a": "It depends on how much you’re moving, the distance, and access such as lifts and parking at both ends. We’ll agree on the price with you before the day."
+      },
+      {
+        "q": "Do I need a permit from my building?",
+        "a": "Many Dubai buildings and communities ask for a move permit or a lift booking. Check with the building management early, then tell us the time slot they give you."
       }
     ]
   },
@@ -848,7 +1379,50 @@ export const CATEGORIES: Category[] = [
       "What we",
       "install."
     ],
-    "second": "planner",
+    "second": "call",
+    "highlights": [
+      {
+        "icon": "camera",
+        "title": "Indoor & outdoor",
+        "text": "Cameras for homes and businesses."
+      },
+      {
+        "icon": "moon",
+        "title": "Night vision options",
+        "text": "With outdoor-rated cameras."
+      },
+      {
+        "icon": "mobile",
+        "title": "Live view on your phone",
+        "text": "Set up before we leave."
+      }
+    ],
+    "included": {
+      "photos": [
+        {
+          "photo": "cctv",
+          "alt": "Technician fitting a CCTV camera to an outside wall",
+          "position": "92% center"
+        },
+        {
+          "photo": "security",
+          "alt": "Dome camera fitted under the timber roof of a villa",
+          "position": "46% center"
+        }
+      ],
+      "heading": [
+        "More than",
+        "a camera on a wall."
+      ],
+      "text": "A useful system starts with the right positions and ends with you knowing how to find a recording.",
+      "points": [
+        "Camera positions planned with you, including blind spots and privacy.",
+        "Cable routes agreed first and kept as discreet as the building allows.",
+        "Equipment you already own checked for compatibility.",
+        "Live video and playback set up on your phone before we leave.",
+        "Lenses, recording and storage checked during maintenance."
+      ]
+    },
     "items": [
       {
         "id": "new-installation",
@@ -898,6 +1472,15 @@ export const CATEGORIES: Category[] = [
         }
       ]
     },
+    "cta": {
+      "photo": "bookCctv",
+      "alt": "Technician fitting a dome camera under a villa roof",
+      "heading": [
+        "Ready to plan",
+        "your cameras?"
+      ],
+      "text": "Tell us the type of property and the areas you want to cover. We’ll confirm the price before any work starts."
+    },
     "faq": [
       {
         "q": "Do I need permission to install CCTV?",
@@ -926,6 +1509,10 @@ export const CATEGORIES: Category[] = [
       {
         "q": "Do you offer maintenance?",
         "a": "Yes. We clean lenses, check recording, storage and connections, and update settings so the system keeps working."
+      },
+      {
+        "q": "How much does CCTV installation cost?",
+        "a": "It depends on the number and type of cameras, the recorder and the cabling. [Plan your cameras](/cctv#planner) and send us the list to start a quote."
       }
     ]
   }

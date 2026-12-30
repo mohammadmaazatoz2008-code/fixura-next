@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Icon } from './Icon';
+import { SwipeRow } from './SwipeRow';
 import { Accent, Eyebrow, SplitHeading } from './ui';
 import { CATEGORIES } from '@/data/services';
 import { REVIEWS } from '@/data/site';
@@ -9,7 +10,7 @@ export function AllServicesStrip() {
   return (
     <nav aria-label="All services" className="mt-[1.6rem] block md:mt-[2.2rem] md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-4">
       <span className="mb-[0.6rem] block text-[0.85rem] font-[660] tracking-[0.125em] uppercase md:mb-0">All services</span>
-      <div className="swipe-row gap-2 pb-[0.2rem] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
+      <SwipeRow className="gap-2 pb-[0.2rem] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
         {CATEGORIES.map((c) => (
           <Link
             key={c.slug}
@@ -20,7 +21,7 @@ export function AllServicesStrip() {
             {c.name}
           </Link>
         ))}
-      </div>
+      </SwipeRow>
     </nav>
   );
 }

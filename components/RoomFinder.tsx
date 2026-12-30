@@ -4,10 +4,41 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { Icon } from './Icon';
 import { useQuote } from './QuoteProvider';
+import { SwipeRow } from './SwipeRow';
 import { Eyebrow } from './ui';
 import { ROOMS } from '@/data/content';
 
 const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Number, name and description at the top of a room card. */
+function RoomIntro({ index }: { index: number }) {
+  const { name, desc } = ROOMS[index];
+  return (
+    <div className="mb-[1.1rem]">
+      <span className="mb-2 block text-[0.78rem] font-[650] tracking-[0.14em] text-brown">
+        {pad(index + 1)} / {pad(ROOMS.length)}
+      </span>
+      <h3 className="mb-[0.4rem] font-serif text-[clamp(1.8rem,2.3vw,2.4rem)] leading-[1.1] font-[470] tracking-[-0.02em]">{name}</h3>
+      <p className="m-0 text-base">{desc}</p>
+    </div>
+  );
+}
+
+function JobLabel({ index, label }: { index: number; label: string }) {
+  return (
+    <>
+      <span className="job-num min-w-[1.6rem] font-serif text-base text-brown">{pad(index + 1)}</span>
+      <span className="flex-1">{label}</span>
+      <span className="inline-flex size-[2.05rem] shrink-0 items-center justify-center rounded-full border border-[#e0cdb9] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-white">
+        <Icon name="plus" className="size-4" />
+      </span>
+    </>
+  );
+}
+
+const card = 'col-start-1 row-start-1 rounded-[18px] border border-[#ecdccb] bg-cream p-[clamp(1.4rem,2vw,2rem)]';
+const jobRow =
+  'flex w-full items-center gap-[0.9rem] border-t border-room-line py-[0.85rem] text-left text-[clamp(1rem,1.19vw,1.25rem)] font-medium tracking-[-0.02em] last:pb-0';
 
 /** "Find by room": tap a room on the villa plan, then a job. */
 export function RoomFinder() {
@@ -27,9 +58,9 @@ export function RoomFinder() {
             Find by <em>room.</em>
           </h2>
           <p className="mt-[0.8rem] mb-[1.1rem] max-w-[24em] xl:mt-[1.2rem] xl:mb-[1.6rem]">
-            Pick a room on the plan or below, then choose a job to see what’s included and request a quote.
+            Pick a room on the plan or below, then choose a job to see what’s included and book it.
           </p>
-          <div role="group" aria-label="Choose a room" className="swipe-row mb-[1.2rem] gap-[0.4rem] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 xl:mb-[1.8rem]">
+          <SwipeRow active={room} role="group" aria-label="Choose a room" className="mb-[1.2rem] gap-[0.4rem] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 xl:mb-[1.8rem]">
             {ROOMS.map((x, i) => (
               <button
                 key={x.name}
@@ -42,7 +73,7 @@ export function RoomFinder() {
                 {x.name}
               </button>
             ))}
-          </div>
+          </SwipeRow>
         </div>
 
         <div
@@ -77,7 +108,8 @@ export function RoomFinder() {
                 >
                   <Icon name="plus" className="size-[0.85rem] stroke-2 md:size-4" />
                   <span
-                    className={`pointer-events-none absolute top-[calc(100%+10px)] rounded-full px-[0.72rem] py-[0.32rem] text-[0.75rem] font-semibold whitespace-nowrap shadow-[0_4px_14px_#3a241026] md:text-[0.8rem] ${
+                    // On phones, rooms at the back have their label above the pin, so it doesn't cover the pin in front.
+                    className={`pointer-events-none absolute rounded-full px-[0.72rem] py-[0.32rem] text-[0.75rem] font-semibold whitespace-nowrap shadow-[0_4px_14px_#3a241026] md:text-[0.8rem] ${x.y < 40 ? 'max-md:bottom-[calc(100%+10px)] md:top-[calc(100%+10px)]' : 'top-[calc(100%+10px)]'} ${
                       on ? 'bg-ink text-white' : 'bg-white/95 text-[#2b2520] max-md:opacity-0'
                     }`}
                   >
@@ -89,29 +121,30 @@ export function RoomFinder() {
           </div>
         </div>
 
-        <div id="room-info" aria-live="polite" className="w-full md:self-center xl:self-start">
-          <div key={room} className="animate-enter rounded-[18px] border border-[#ecdccb] bg-cream p-[clamp(1.4rem,2vw,2rem)] shadow-[0_24px_50px_-28px_#6b45203d]">
-            <div className="mb-[1.1rem]">
-              <span className="mb-2 block text-[0.78rem] font-[650] tracking-[0.14em] text-brown">
-                {pad(room + 1)} / {pad(ROOMS.length)}
-              </span>
-              <h3 className="mb-[0.4rem] font-serif text-[clamp(1.8rem,2.3vw,2.4rem)] leading-[1.1] font-[470] tracking-[-0.02em]">{r.name}</h3>
-              <p className="m-0 text-base">{r.desc}</p>
+        <div id="room-info" aria-live="polite" className="grid w-full md:self-center xl:self-start">
+          {/* Invisible copies of every card keep the height the same, so the page doesn't jump when the room changes. */}
+          {ROOMS.map((x, i) => (
+            <div key={x.name} aria-hidden="true" className={`invisible ${card}`}>
+              <RoomIntro index={i} />
+              {x.jobs.map(([, label], j) => (
+                <div key={label} className={jobRow}>
+                  <JobLabel index={j} label={label} />
+                </div>
+              ))}
             </div>
+          ))}
+          <div key={`card-${room}`} className={`animate-enter shadow-[0_24px_50px_-28px_#6b45203d] ${card}`}>
+            <RoomIntro index={room} />
             {r.jobs.map(([key, label], j) => (
               <button
                 key={label}
                 type="button"
-                className="group job-link flex w-full items-center gap-[0.9rem] border-t border-room-line py-[0.85rem] text-left text-[clamp(1rem,1.19vw,1.25rem)] font-medium tracking-[-0.02em] transition-colors last:pb-0 hover:text-[#c4461a]"
+                className={`group job-link transition-colors hover:text-[#c4461a] ${jobRow}`}
                 data-detail={key}
                 data-example={`${room}-${j}`}
                 onClick={() => openDetail(key, `${room}-${j}`)}
               >
-                <span className="job-num min-w-[1.6rem] font-serif text-base text-brown">{pad(j + 1)}</span>
-                <span className="flex-1">{label}</span>
-                <span className="inline-flex size-[2.05rem] shrink-0 items-center justify-center rounded-full border border-[#e0cdb9] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-white">
-                  <Icon name="plus" className="size-4" />
-                </span>
+                <JobLabel index={j} label={label} />
               </button>
             ))}
           </div>

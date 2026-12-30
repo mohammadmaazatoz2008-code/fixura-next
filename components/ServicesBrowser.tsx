@@ -29,11 +29,13 @@ export function ServicesBrowser({ initial = 'repair', tabs = true }: { initial?:
               key={g.key}
               type="button"
               data-filter={g.key}
+              aria-label={g.label}
               aria-pressed={group === g.key}
               onClick={() => setGroup(g.key)}
-              className="flex min-h-[3.4rem] items-center justify-center rounded-xl px-[0.35rem] py-[0.55rem] text-center text-[0.85rem] leading-[1.2] font-[620] text-muted transition-colors hover:text-ink aria-pressed:bg-white aria-pressed:text-ink aria-pressed:shadow-[0_1px_3px_#0000001f] md:-mb-px md:min-h-0 md:rounded-none md:border-b-2 md:border-transparent md:px-0 md:py-4 md:text-[clamp(1rem,1.21vw,1.3rem)] md:font-[550] md:tracking-[-0.026em] md:aria-pressed:border-orange md:aria-pressed:bg-transparent md:aria-pressed:shadow-none"
+              className="flex min-h-[3.4rem] items-center justify-center rounded-xl px-[0.35rem] py-[0.55rem] text-center text-[0.9375rem] whitespace-nowrap max-xs:px-0.5 leading-[1.2] font-[620] text-muted transition-colors hover:text-ink aria-pressed:bg-white aria-pressed:text-ink aria-pressed:shadow-[0_1px_3px_#0000001f] md:-mb-px md:min-h-0 md:rounded-none md:border-b-2 md:border-transparent md:px-0 md:py-4 md:whitespace-normal md:text-[clamp(1rem,1.21vw,1.3rem)] md:font-[550] md:tracking-[-0.026em] md:aria-pressed:border-orange md:aria-pressed:bg-transparent md:aria-pressed:shadow-none"
             >
-              {g.label}
+              <span className="md:hidden">{g.short}</span>
+              <span className="max-md:hidden">{g.label}</span>
             </button>
           ))}
         </div>
@@ -41,7 +43,7 @@ export function ServicesBrowser({ initial = 'repair', tabs = true }: { initial?:
 
       <div id="service-grid" data-view={group} aria-live="polite">
         {group === 'protect' ? (
-          <article className="cctv-feature grid animate-arrive grid-cols-1 items-center overflow-hidden rounded-corner bg-sand md:grid-cols-[44%_56%] xl:grid-cols-[1fr_0.95fr]">
+          <article className="cctv-feature grid animate-arrive grid-cols-1 items-center overflow-hidden rounded-2xl border border-line bg-white md:grid-cols-[44%_56%] xl:grid-cols-[1fr_0.95fr]">
             <Image
               src={PHOTOS.security.src}
               width={PHOTOS.security.width}
@@ -56,7 +58,7 @@ export function ServicesBrowser({ initial = 'repair', tabs = true }: { initial?:
               </p>
               <div className="flex flex-wrap items-center gap-5">
                 <button type="button" className="btn btn-orange" data-quote="security" onClick={() => openQuote({ key: 'security' })}>
-                  Get a CCTV quote
+                  Book a CCTV service
                 </button>
                 <Link className="text-link" href="/cctv">
                   View CCTV services
@@ -66,7 +68,7 @@ export function ServicesBrowser({ initial = 'repair', tabs = true }: { initial?:
           </article>
         ) : (
           <div
-            className={`grid grid-cols-1 gap-y-[0.8rem] md:grid-cols-2 md:gap-x-[clamp(0.9rem,1.5vw,1.8rem)] md:gap-y-8 ${
+            className={`grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-[clamp(0.9rem,1.6vw,1.8rem)] ${
               group === 'build' ? 'xl:grid-cols-3' : 'xl:grid-cols-4'
             }`}
           >
@@ -79,35 +81,36 @@ export function ServicesBrowser({ initial = 'repair', tabs = true }: { initial?:
                 aria-labelledby={`service-name-${key}`}
                 aria-describedby={`summary-${key}`}
                 style={{ animationDelay: `${i * 0.05}s` }}
-                className="group service-card grid min-w-0 animate-arrive grid-cols-[5.6rem_minmax(0,1fr)] content-start items-start gap-x-4 text-left md:flex md:flex-col"
+                className="card card-hover group service-card grid min-w-0 animate-arrive grid-cols-[6.6rem_minmax(0,1fr)] text-left md:flex md:flex-col"
               >
-                <span
-                  className={`relative row-span-3 block h-[5.6rem] w-full overflow-hidden rounded-[10px] bg-[#282923] md:rounded-corner ${
-                    group === 'build' ? 'md:h-[clamp(12rem,30vw,21rem)]' : 'md:h-[clamp(14rem,33vw,21rem)]'
-                  } xl:h-[clamp(16rem,21.5vw,26rem)]`}
-                >
+                <span className={`relative block w-full ${group === 'build' ? 'md:h-[clamp(12rem,24vw,19rem)]' : 'md:h-[clamp(12rem,26vw,17rem)]'} xl:h-[clamp(13rem,16.5vw,20rem)]`}>
                   <Image
                     src={PHOTOS[c.photo].src}
                     width={PHOTOS[c.photo].width}
                     height={PHOTOS[c.photo].height}
                     alt=""
                     loading="lazy"
-                    className="size-full object-cover transition-transform duration-700 ease-fx group-hover:scale-[1.055]"
+                    className="absolute inset-0 size-full rounded-l-[15px] bg-stone object-cover md:rounded-t-[15px] md:rounded-bl-none"
                     style={{ objectPosition: PHOTO_POSITION[c.photo] }}
                   />
+                  <span className="badge absolute -bottom-7 left-6 max-md:hidden">
+                    <Icon name={c.icon} />
+                  </span>
                 </span>
-                <strong
-                  id={`service-name-${key}`}
-                  className="mb-[0.2rem] block text-[clamp(1.19rem,4.75vw,1.36rem)] leading-[1.18] font-[640] tracking-[-0.024em] md:mt-[1.16rem] md:mb-[0.52rem] md:text-[1.32rem] min-[1151px]:text-[clamp(1.36rem,1.8vw,2.2rem)] min-[1151px]:tracking-[-0.034em]"
-                >
-                  {c.name}
-                </strong>
-                <span id={`summary-${key}`} className="block text-[0.98rem] leading-[1.45] text-pretty text-muted md:text-[clamp(1rem,1.21vw,1.25rem)] md:leading-normal">
-                  {c.summary}
-                </span>
-                <span className="arrow-link mt-[0.35rem] justify-self-start md:mt-[0.9rem]" aria-hidden="true">
-                  View service
-                  <Icon name="arrow" />
+                <span className="flex flex-1 flex-col items-start p-4 md:px-6 md:pt-11 md:pb-6">
+                  <strong
+                    id={`service-name-${key}`}
+                    className="mb-1 block text-[1.2rem] leading-[1.18] font-[640] tracking-[-0.024em] md:mb-2 md:text-[1.32rem] xl:text-[clamp(1.32rem,1.6vw,1.8rem)]"
+                  >
+                    {c.name}
+                  </strong>
+                  <span id={`summary-${key}`} className="mb-3 block text-[0.98rem] leading-[1.45] text-pretty text-muted md:text-base">
+                    {c.summary}
+                  </span>
+                  <span className="arrow-link mt-auto" aria-hidden="true">
+                    View service
+                    <Icon name="arrow" />
+                  </span>
                 </span>
               </button>
             ))}

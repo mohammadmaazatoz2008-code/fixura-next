@@ -1,12 +1,13 @@
+import { CtaBanner } from '@/components/CtaBanner';
 import { TextHero } from '@/components/Hero';
 import { Icon } from '@/components/Icon';
 import { AreaList } from '@/components/PageParts';
 import { QuoteButton } from '@/components/QuoteButton';
-import { Process, ServiceLinks } from '@/components/Sections';
-import { Eyebrow, JsonLd, SideNote, SplitHeading } from '@/components/ui';
-import { DEFAULT_PROCESS } from '@/data/content';
+import { Band, FaqSection, PhotoPair, Process, ServiceLinks } from '@/components/Sections';
+import { Eyebrow, JsonLd } from '@/components/ui';
+import { ABOUT_FAQ, CTA, DEFAULT_PROCESS } from '@/data/content';
 import { CATEGORIES } from '@/data/services';
-import { breadcrumbLd, pageMetadata } from '@/lib/seo';
+import { breadcrumbLd, faqLd, pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 
 export const metadata = pageMetadata({
@@ -26,6 +27,7 @@ export default function AboutPage() {
             ['Home', '/'],
             ['About us', '/about'],
           ]),
+          faqLd(ABOUT_FAQ),
         ]}
       />
       <TextHero
@@ -34,39 +36,38 @@ export default function AboutPage() {
         title="Home services"
         accent="in Dubai."
         text="Fixura helps homes and businesses across Dubai with repairs, maintenance, renovation, cleaning, moving and CCTV."
-      />
-      <section id="what-we-do" className="wrap py-section">
-        <Eyebrow>What we do</Eyebrow>
-        <SplitHeading
-          title={
-            <>
-              One request, <em>the right team.</em>
-            </>
-          }
-        >
-          <SideNote>
-            Choose a service to see what’s included. If you’re not sure who to call, describe the problem and we’ll point you in the right direction.
-          </SideNote>
-        </SplitHeading>
+      >
+        <PhotoPair
+          photos={[
+            { photo: 'home', alt: 'Two technicians fitting an outdoor wall light at a modern villa', position: '92% center' },
+            { photo: 'care', alt: 'Technician checking the filter of a wall-mounted AC unit', position: '88% center' },
+          ]}
+        />
+      </TextHero>
+      <Band
+        id="what-we-do"
+        eyebrow="What we do"
+        heading={['One request,', 'the right team.']}
+        intro="Choose a service to see what’s included. If you’re not sure who to call, describe the problem and we’ll point you in the right direction."
+      >
         <ServiceLinks categories={CATEGORIES} />
-      </section>
-      <Process heading={DEFAULT_PROCESS.heading} steps={DEFAULT_PROCESS.steps} />
-      <section className="wrap grid grid-cols-1 gap-[clamp(2rem,5vw,6rem)] py-section lg:grid-cols-2">
+      </Band>
+      <section className="wrap grid grid-cols-1 items-center gap-10 py-section lg:grid-cols-2 lg:gap-[clamp(2.5rem,6vw,7rem)]">
         <div>
           <Eyebrow>Where we work</Eyebrow>
-          <h2 className="mb-4">
+          <h2 className="section-title mb-4">
             Across <em>Dubai.</em>
           </h2>
           <p>We work in apartments, villas, offices and shops across Dubai, including:</p>
           <AreaList />
         </div>
-        <div>
+        <div className="card p-[clamp(1.5rem,3vw,3rem)]">
           <Eyebrow>Your request</Eyebrow>
-          <h2 className="mb-4">
+          <h2 className="section-title mb-4 xl:text-[clamp(2.4rem,3.2vw,3.8rem)]">
             You stay <em>in control.</em>
           </h2>
           <p className="mb-6">
-            Our quote form prepares a message on your device. You choose whether to send it by WhatsApp or email, and nothing reaches us until you send it. Read our{' '}
+            Our booking form prepares a message on your device. You choose whether to send it by WhatsApp or email, and nothing reaches us until you send it. Read our{' '}
             <Link className="inline-link" href="/privacy">
               privacy policy
             </Link>
@@ -74,10 +75,14 @@ export default function AboutPage() {
           </p>
           <QuoteButton className="btn btn-ink">
             <Icon name="chat" />
-            Book a service
+            Book now
           </QuoteButton>
         </div>
       </section>
+      <Process heading={DEFAULT_PROCESS.heading} steps={DEFAULT_PROCESS.steps} />
+      {/* Not on phones: the booking form below does the same job */}
+      <CtaBanner content={CTA.about} className="pt-section max-md:hidden" />
+      <FaqSection items={ABOUT_FAQ} />
     </>
   );
 }

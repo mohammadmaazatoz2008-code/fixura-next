@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/fix-export-windows.mjs",
+    "postbuild": "node scripts/fix-export-windows.mjs && node scripts/check-site-url.mjs",
     "preview": "serve out -l 3000",
     "lint": "eslint",
     "test": "playwright test"

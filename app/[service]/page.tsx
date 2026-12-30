@@ -1,13 +1,15 @@
 import { notFound } from 'next/navigation';
 import { BeforeAfter } from '@/components/BeforeAfter';
 import { CctvPlanner } from '@/components/CctvPlanner';
+import { CctvSections } from '@/components/CctvSections';
+import { CtaBanner } from '@/components/CtaBanner';
 import { Hero, heroButton } from '@/components/Hero';
 import { Icon } from '@/components/Icon';
-import { ServiceRows, type Row } from '@/components/PageParts';
-import { FaqSection, MoreServices, Process, SubServices } from '@/components/Sections';
+import { FaqSection, Highlights, Included, MoreServices, Process, SubServices } from '@/components/Sections';
 import { JsonLd } from '@/components/ui';
-import { DEFAULT_PROCESS } from '@/data/content';
+import { DEFAULT_PROCESS, serviceCta } from '@/data/content';
 import { CATEGORIES, categoryBySlug } from '@/data/services';
+import { PHONE_URL } from '@/data/site';
 import { breadcrumbLd, faqLd, pageMetadata, serviceLd } from '@/lib/seo';
 
 // One page per service category: /ac-services, /plumbing, ... Only these slugs exist.
@@ -15,24 +17,6 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ service: c.slug }));
 }
-
-const CCTV_ROWS: Row[] = [
-  {
-    photo: 'security',
-    alt: 'Dome camera fitted under the timber roof of a villa',
-    eyebrow: 'What’s included',
-    title: 'More than',
-    accent: 'a camera on a wall.',
-    text: 'A useful system starts with the right positions and ends with you knowing how to find a recording.',
-    points: [
-      ['Positions planned with you', 'We discuss coverage, blind spots and privacy before drilling.'],
-      ['Tidy cabling', 'Cable routes are agreed first and kept as discreet as the building allows.'],
-      ['Set up on your phone', 'We show you how to check live video and playback before we leave.'],
-    ],
-    quote: 'security/new-installation',
-    button: 'Get an installation quote',
-  },
-];
 
 export async function generateMetadata({ params }: PageProps<'/[service]'>) {
   const c = categoryBySlug((await params).service);
@@ -49,10 +33,10 @@ export default async function ServicePage({ params }: PageProps<'/[service]'>) {
         <Icon name="grid" />
         <span>See before &amp; after</span>
       </a>
-    ) : c.second === 'planner' ? (
-      <a className={`${heroButton} btn-glass`} href="#planner">
-        <Icon name="camera" />
-        <span>Plan my cameras</span>
+    ) : c.second === 'call' && PHONE_URL ? (
+      <a className={`${heroButton} btn-glass`} href={PHONE_URL}>
+        <Icon name="phone" />
+        <span>Call now</span>
       </a>
     ) : (
       <a className={`${heroButton} btn-glass`} href="#services">
@@ -83,18 +67,21 @@ export default async function ServicePage({ params }: PageProps<'/[service]'>) {
         accent={c.hero.accent}
         text={c.hero.text}
         quote={c.key}
-        action={`Get ${c.quoteWord} quote`}
+        action={`Book ${c.quoteWord} service`}
         second={second}
       />
+      <Highlights items={c.highlights} className="bg-sand" />
       <SubServices category={c} />
+      <Included included={c.included} quote={c.key} action={`Book ${c.quoteWord} service`} />
       {c.slug === 'renovation' && <BeforeAfter />}
       {c.slug === 'cctv' && (
         <>
-          <ServiceRows rows={CCTV_ROWS} />
+          <CctvSections />
           <CctvPlanner />
         </>
       )}
       <Process heading={process.heading} steps={process.steps} quote={c.process ? c.key : ''} />
+      <CtaBanner content={serviceCta(c.cta)} quote={c.key} button={`Book ${c.quoteWord} service`} className="pt-section" />
       <FaqSection items={c.faq} />
       <MoreServices current={c.slug} />
     </>

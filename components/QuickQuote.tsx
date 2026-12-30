@@ -1,12 +1,18 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Icon } from './Icon';
 import { useQuote } from './QuoteProvider';
 import { Eyebrow } from './ui';
 import { QUOTE_GROUPS } from '@/lib/quote';
 
-/** The orange "What needs fixing?" band above the footer. Carries service and area into the full form. */
+/** The band above the footer. The Book now page places the form itself, so it is never on a page twice. */
+export function FooterQuote() {
+  return usePathname() === '/get-a-quote' ? null : <QuickQuote />;
+}
+
+/** The orange "What needs fixing?" band. Carries service and area into the full form. */
 export function QuickQuote() {
   const { openQuote } = useQuote();
   const [service, setService] = useState('');
@@ -15,7 +21,7 @@ export function QuickQuote() {
     <section className="bg-coral text-[#171815]" aria-labelledby="start-title" id="start">
       <div className="wrap grid grid-cols-1 gap-6 py-12 md:gap-[1.85rem] md:py-[3.75rem] xl:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] xl:items-center xl:gap-10 xl:py-[clamp(4rem,6vw,7.5rem)] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.07fr)] 2xl:gap-[clamp(2.6rem,6vw,7rem)]">
         <div>
-          <Eyebrow className="[&>i]:border-current">Get a quote</Eyebrow>
+          <Eyebrow className="[&>i]:border-current">Book a service</Eyebrow>
           <h2 id="start-title" className="text-[clamp(2.4rem,11vw,3.4rem)] md:text-[clamp(2.5rem,10vw,4.5rem)] xl:text-[clamp(3rem,5.45vw,6.5rem)]">
             What needs <em>fixing?</em>
           </h2>
@@ -65,7 +71,7 @@ export function QuickQuote() {
           </label>
           <button className="btn btn-ink col-span-full mt-1 px-8 py-[1.15rem] hover:border-white hover:bg-white hover:text-[#171815] sm:mt-0" type="submit">
             <Icon name="chat" />
-            Continue to quote
+            Continue to booking
           </button>
         </form>
       </div>

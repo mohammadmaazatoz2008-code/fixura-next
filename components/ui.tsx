@@ -1,5 +1,7 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
+import { PHOTOS, type Shot } from '@/data/content';
 
 /** Small uppercase label with the orange bars. */
 export function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -39,6 +41,14 @@ export function RichText({ text }: { text: string }) {
   );
 }
 
+/** A cropped photo that fills its box. */
+export function Photo({ shot, className = '' }: { shot: Shot; className?: string }) {
+  const { src, width, height } = PHOTOS[shot.photo];
+  return (
+    <Image src={src} width={width} height={height} alt={shot.alt} loading="lazy" className={`size-full object-cover ${className}`} style={{ objectPosition: shot.position }} />
+  );
+}
+
 /** Structured data for search engines. */
 export function JsonLd({ data }: { data: object[] }) {
   return (
@@ -66,7 +76,15 @@ export function SplitHeading({ title, children, as: H = 'h2', id }: { title: Rea
   );
 }
 
-/** Paragraph on the right of a SplitHeading. */
-export function SideNote({ children }: { children: ReactNode }) {
-  return <p className="max-w-[28em] md:max-w-[40%] xl:max-w-[min(34%,24em)]">{children}</p>;
+/** Heading above a row of cards: on the left on phones, centred on larger screens. `children` is an optional line of text. */
+export function SectionHead({ eyebrow, heading, children }: { eyebrow: string; heading: [string, string]; children?: ReactNode }) {
+  return (
+    <div className="mx-auto max-w-[62rem] md:text-center">
+      <Eyebrow className="md:justify-center">{eyebrow}</Eyebrow>
+      <h2 className="section-title">
+        <Accent text={heading} />
+      </h2>
+      {children && <p className="mt-4 max-w-[58ch] md:mx-auto md:text-balance">{children}</p>}
+    </div>
+  );
 }

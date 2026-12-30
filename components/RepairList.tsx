@@ -24,7 +24,7 @@ export function RepairList() {
     <section id="repair-list" aria-labelledby="bundle-title" className="bg-ink text-white">
       <div className="wrap grid grid-cols-1 gap-[1.85rem] py-[3.75rem] md:gap-9 xl:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] xl:items-center xl:gap-12 xl:py-[clamp(4rem,6vw,7.5rem)] min-[1151px]:grid-cols-[minmax(0,0.84fr)_minmax(0,1.16fr)] min-[1151px]:gap-[clamp(2.6rem,6vw,7rem)]">
         <div>
-          <Eyebrow>One quote request</Eyebrow>
+          <Eyebrow>One booking request</Eyebrow>
           <h2 id="bundle-title">
             Tick your <em className="xl:block">jobs.</em>
           </h2>
@@ -63,7 +63,7 @@ export function RepairList() {
           <div className="mt-[1.7rem] flex flex-wrap items-center justify-center gap-x-[0.85rem] gap-y-[0.72rem] sm:justify-start md:mt-8 md:gap-x-[1.3rem] md:gap-y-[0.9rem]">
             <button id="list-quote" type="button" className="btn btn-orange w-full sm:w-auto" onClick={request}>
               <Icon name="quote" />
-              <span>{total ? `Get a quote for ${plural(total)}` : 'Book a service'}</span>
+              <span>{total ? `Book ${plural(total)}` : 'Book now'}</span>
             </button>
             <span id="list-tally" role="status" className="text-base text-[#eee]">
               {total ? `${plural(total)} selected` : 'You can add more details next.'}

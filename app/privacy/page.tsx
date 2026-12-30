@@ -10,7 +10,9 @@ export const metadata = pageMetadata({
   description: 'How Fixura handles the information you share when you request a quote. Draft policy.',
 });
 
-/* DRAFT. Before launch, check with the business (and ideally a lawyer):
+/* DRAFT. When the text is final: remove '/privacy' from DRAFT_PAGES in data/site.ts so search engines can list it,
+   take "(Draft)" out of the title and description above, and delete <DraftNote>.
+   Before launch, check with the business (and ideally a lawyer):
    - the legal company name and trade licence to name here
    - a contact email for privacy questions
    - whether you add analytics, cookies, chat widgets or ads (section 5 says there are none)
@@ -39,9 +41,9 @@ export default function PrivacyPage() {
         <DraftNote what="privacy policy" />
         <h2>1. Who we are</h2>
         <p>Fixura provides home maintenance, repair, renovation, cleaning, moving and CCTV services in Dubai, United Arab Emirates. Our contact details are on the {contact} page.</p>
-        <h2>2. What the quote form does</h2>
+        <h2>2. What the booking form does</h2>
         <p>
-          The quote form on this website works inside your browser. It does not send your details to us or save them on a server. When you press Review request, the form prepares a message on your device. You then choose to send it by WhatsApp or email, or copy it. Nothing reaches us until you send it.
+          The booking form on this website works inside your browser. It does not send your details to us or save them on a server. When you press Review request, the form prepares a message on your device. You then choose to send it by WhatsApp or email, or copy it. Nothing reaches us until you send it.
         </p>
         <h2>3. Information you send us</h2>
         <p>

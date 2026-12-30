@@ -6,7 +6,7 @@ import { useQuote } from './QuoteProvider';
 import { Eyebrow } from './ui';
 import { CCTV_PLACES } from '@/data/content';
 
-/** Choose a property and the spots to cover, then carry both into the quote form. */
+/** Choose a property and the spots to cover, then carry both into the booking form. */
 export function CctvPlanner() {
   const { openQuote } = useQuote();
   const [placeIndex, setPlaceIndex] = useState(0);
@@ -49,7 +49,7 @@ export function CctvPlanner() {
               {CCTV_PLACES.map((p, i) => (
                 <label
                   key={p.title}
-                  className="relative flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-corner border border-white/35 px-2 py-3 text-center text-[0.95rem] leading-tight font-[620] transition-colors hover:border-orange has-checked:border-orange has-checked:bg-orange has-checked:text-[#161614] has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-white md:flex-row md:gap-2.5 md:text-base"
+                  className="relative flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-corner border border-white/35 px-2 py-3 text-center text-[0.95rem] max-xs:px-1 max-xs:text-[0.875rem] leading-tight font-[620] transition-colors hover:border-orange has-checked:border-orange has-checked:bg-orange has-checked:text-[#161614] has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-white md:flex-row md:gap-2.5 md:text-base"
                 >
                   <input
                     type="radio"
@@ -93,7 +93,7 @@ export function CctvPlanner() {
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <button id="planner-quote" type="button" className="btn btn-orange w-full sm:w-auto" onClick={request}>
               <Icon name="camera" />
-              <span>{total ? `Get a quote for ${plural}` : 'Get a CCTV quote'}</span>
+              <span>{total ? `Book now for ${plural}` : 'Book a CCTV service'}</span>
             </button>
             <span role="status" className="text-base text-[#eee]">
               {total ? `${plural} selected` : 'Not sure? We can advise on a site visit.'}
