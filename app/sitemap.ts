@@ -4,7 +4,7 @@ import { pageUrl } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
-const PAGES = ['/', ...CATEGORIES.map((c) => '/' + c.slug), '/maintenance', '/repair-list', '/contact', '/about', '/privacy', '/terms'];
+const PAGES = ['/', ...CATEGORIES.map((c) => '/' + c.slug), '/maintenance', '/repair-list', '/get-a-quote', '/contact', '/about', '/privacy', '/terms'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

@@ -35,6 +35,7 @@ export function Footer() {
           <div className="flex flex-col items-start md:gap-[0.68rem]">
             <h3 className="mb-1 text-[1.1rem] font-[610] tracking-[-0.02em] md:mb-2.5">Explore</h3>
             {[
+              ['/get-a-quote', 'Get a quote'],
               ['/#rooms', 'Find by room'],
               ['/repair-list', 'Build a repair list'],
               ['/#projects', 'Projects'],

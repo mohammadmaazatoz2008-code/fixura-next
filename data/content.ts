@@ -205,8 +205,45 @@ export const PROJECTS = {
 } as const;
 export type ProjectKey = keyof typeof PROJECTS;
 
-export const CCTV_PLACES: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'house', title: 'Villas', text: 'Entrances, driveways, gardens and pool areas, with night vision and outdoor-rated cameras.' },
-  { icon: 'homes', title: 'Apartments', text: 'Door and indoor cameras that respect building rules and your neighbours’ privacy.' },
-  { icon: 'office', title: 'Shops & offices', text: 'Counters, stock rooms and entry points, with recording and remote viewing for owners.' },
+/** CCTV camera planner. `property` must match a "Property type" choice in the quote form; blank lets the customer choose. */
+export const CCTV_PLACES: { icon: IconName; title: string; property: string; text: string; spots: string[] }[] = [
+  {
+    icon: 'house', title: 'Villa', property: 'Villa',
+    text: 'Entrances, driveways, gardens and pool areas, with night vision and outdoor-rated cameras.',
+    spots: ['Main entrance', 'Driveway & garage', 'Garden', 'Pool area', 'Side & back doors', 'Boundary wall & gate'],
+  },
+  {
+    icon: 'homes', title: 'Apartment', property: 'Apartment',
+    text: 'Door and indoor cameras that respect building rules and your neighbours’ privacy.',
+    spots: ['Front door', 'Hallway', 'Living room', 'Balcony'],
+  },
+  {
+    icon: 'office', title: 'Shop or office', property: '',
+    text: 'Counters, stock rooms and entry points, with recording and remote viewing for owners.',
+    spots: ['Entrance', 'Counter & till', 'Stock room', 'Reception', 'Work area', 'Parking or loading area'],
+  },
+];
+
+/** "Get a quote" page. */
+export const QUOTE_CHECKLIST: [string, string][] = [
+  ['Your area and property type', 'For example, a two-bedroom apartment in JLT.'],
+  ['What’s wrong or what you want', 'A short description and the rooms involved are enough to start.'],
+  ['Photos, if you have them', 'Attach them to the message in WhatsApp or email before you send it.'],
+  ['Access rules and timing', 'Tell us about building permits, permitted working hours and the days that suit you.'],
+];
+
+export const QUOTE_PROCESS: { heading: [string, string]; steps: Step[] } = {
+  heading: ['Three steps', 'to a quote.'],
+  steps: [
+    { icon: 'quote', title: 'Fill in the form', text: 'Choose a service, then add your area and the job details.' },
+    { icon: 'chat', title: 'Review and send', text: 'Check your message, then share it with us on WhatsApp.' },
+    { icon: 'calendar', title: 'Agree on the work', text: 'We arrange a site visit if one is needed, then confirm the scope, price and timing.' },
+  ],
+};
+
+export const QUOTE_FAQ: Faq[] = [
+  { q: 'Does sending a request commit me to anything?', a: 'No. We review your request and prepare a quote. You decide whether to go ahead.' },
+  { q: 'Will I need a site visit before I get a price?', a: 'It depends on the job. We’ll tell you if we need to see it first. The price depends on labour, parts and access.' },
+  { q: 'What happens to the details I enter?', a: 'They stay on your device until you choose to share them. The form prepares a message, and nothing is sent until you send it yourself.' },
+  { q: 'Can I ask for several jobs at once?', a: 'Yes. [Build a repair list](/repair-list) and send all the jobs in one request.' },
 ];

@@ -16,7 +16,7 @@ const NAV = [
   { href: '/#faq', label: 'FAQs', id: 'faq' },
 ];
 // Pages with a dark photo banner at the top. Everything else starts light, so the header is solid.
-const DARK_TOP = new Set(['/', '/maintenance', '/repair-list', '/contact', ...CATEGORIES.map((c) => '/' + c.slug)]);
+const DARK_TOP = new Set(['/', '/maintenance', '/repair-list', '/contact', '/get-a-quote', ...CATEGORIES.map((c) => '/' + c.slug)]);
 const SERVICE_PAGES = new Set(['/maintenance', '/repair-list', ...CATEGORIES.map((c) => '/' + c.slug)]);
 
 const navItem =

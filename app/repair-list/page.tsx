@@ -33,7 +33,7 @@ export default function RepairListPage() {
         accent="on your list?"
         text="Tick everything that needs attention and send it in one request. We’ll tell you which jobs can be done in the same visit."
         quote="other"
-        action="Request a quote"
+        action="Book a service"
         second={
           <a className={`${heroButton} btn-glass`} href="#repair-list">
             <Icon name="quote" />

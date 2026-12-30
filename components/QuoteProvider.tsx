@@ -23,6 +23,8 @@ export type QuoteRequest = {
   urgent?: boolean;
   /** Prefill the area (from the short form above the footer). */
   area?: string;
+  /** Prefill the property type (from the CCTV planner). */
+  property?: string;
 };
 type QuoteContext = { openQuote: (r?: QuoteRequest) => void; openDetail: (key: string, example?: string) => void };
 
@@ -95,6 +97,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
       }
       if (r.urgent || isUrgentChoice(choice)) next.urgent = true;
       if (r.area !== undefined) next.area = r.area;
+      if (r.property !== undefined) next.property = r.property;
       update(next);
       setView('form');
       detailRef.current?.close();

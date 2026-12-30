@@ -29,7 +29,7 @@ export default function Home() {
         accent="in Dubai."
         text="Repairs and servicing for homes and offices across Dubai. We also handle painting, carpentry, cleaning, moving, renovation and CCTV."
         quote=""
-        action="Request a quote"
+        action="Book a service"
         second={
           <a className={`${heroButton} btn-glass`} href="#services">
             <Icon name="grid" />

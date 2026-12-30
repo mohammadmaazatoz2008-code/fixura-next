@@ -106,6 +106,34 @@ test.describe('quote form and features', () => {
     await expect(form(page).locator('select[name=service]')).toHaveValue('cooling');
   });
 
+  test('CCTV planner carries the property, areas and existing system into the form', async ({ page }) => {
+    await page.goto('/cctv');
+    await page.locator('#planner').getByText('Villa', { exact: true }).click();
+    await page.getByLabel('Pool area').check();
+    await page.getByLabel('Main entrance').check();
+    await page.locator('#planner-quote').click();
+    await expect(form(page).locator('select[name=service]')).toHaveValue('security/new-installation');
+    await expect(form(page).locator('select[name=property]')).toHaveValue('Villa');
+    await expect(form(page).locator('[name=details]')).toHaveValue('Areas to cover:\n• Main entrance\n• Pool area');
+    await page.keyboard.press('Escape');
+
+    // Changing the property clears the areas; an existing system asks for an upgrade.
+    await page.locator('#planner').getByText('Apartment', { exact: true }).click();
+    await expect(page.locator('#planner-quote')).toHaveText('Get a CCTV quote');
+    await page.getByLabel('I already have cameras or a recorder').check();
+    await page.locator('#planner-quote').click();
+    await expect(form(page).locator('select[name=service]')).toHaveValue('security/upgrades');
+    await expect(form(page).locator('select[name=property]')).toHaveValue('Apartment');
+    await expect(form(page).locator('[name=details]')).toHaveValue('I already have cameras or a recorder.');
+  });
+
+  test('Get a quote page opens the form with the chosen service', async ({ page }) => {
+    await page.goto('/get-a-quote');
+    await expect(page.locator('#prepare').getByRole('link', { name: 'Chat on WhatsApp' })).toHaveAttribute('href', 'https://wa.me/971552500497');
+    await page.locator('#choose [data-quote=security]').click();
+    await expect(form(page).locator('select[name=service]')).toHaveValue('security');
+  });
+
   test('home page: order, reviews hidden, cards, CCTV tab, room finder, quick form', async ({ page }) => {
     await page.goto('/');
     expect(await page.$$eval('main > section', (s) => s.map((x) => x.id))).toEqual(['top', 'services', 'reviews', 'rooms', 'projects', 'process', 'faq']);

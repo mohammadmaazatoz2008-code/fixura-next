@@ -31,7 +31,7 @@ It builds to plain HTML/CSS/JS files (a static export), hosted on Cloudflare Pag
 | Customer reviews (the section stays hidden while empty) | `data/site.ts` (`REVIEWS`) |
 | Website address for search and share tags | `.env.production` (see `.env.example`) |
 | Services, service pages, menu, footer, quote-form options | `data/services.ts` |
-| Home cards, room finder, before/after, FAQs, steps, repair-list jobs | `data/content.ts` |
+| Home cards, room finder, CCTV planner, Get a quote page text, before/after, FAQs, steps, repair-list jobs | `data/content.ts` |
 | Colours, fonts, breakpoints, shared styles | `app/globals.css` |
 | Icons | `components/icons.ts` |
 | Images | `public/assets/images/` |

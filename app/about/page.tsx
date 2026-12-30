@@ -74,7 +74,7 @@ export default function AboutPage() {
           </p>
           <QuoteButton className="btn btn-ink">
             <Icon name="chat" />
-            Request a quote
+            Book a service
           </QuoteButton>
         </div>
       </section>

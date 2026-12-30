@@ -63,7 +63,7 @@ export function RepairList() {
           <div className="mt-[1.7rem] flex flex-wrap items-center justify-center gap-x-[0.85rem] gap-y-[0.72rem] sm:justify-start md:mt-8 md:gap-x-[1.3rem] md:gap-y-[0.9rem]">
             <button id="list-quote" type="button" className="btn btn-orange w-full sm:w-auto" onClick={request}>
               <Icon name="quote" />
-              <span>{total ? `Get a quote for ${plural(total)}` : 'Request a quote'}</span>
+              <span>{total ? `Get a quote for ${plural(total)}` : 'Book a service'}</span>
             </button>
             <span id="list-tally" role="status" className="text-base text-[#eee]">
               {total ? `${plural(total)} selected` : 'You can add more details next.'}

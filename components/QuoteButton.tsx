@@ -25,13 +25,3 @@ export function QuoteButton({
     </button>
   );
 }
-
-/** A button that opens a service's detail sheet. */
-export function DetailButton({ detail, className = '', children }: { detail: string; className?: string; children: ReactNode }) {
-  const { openDetail } = useQuote();
-  return (
-    <button type="button" className={className} data-detail={detail} onClick={() => openDetail(detail)}>
-      {children}
-    </button>
-  );
-}

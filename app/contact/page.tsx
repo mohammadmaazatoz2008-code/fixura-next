@@ -33,7 +33,7 @@ export default function ContactPage() {
         accent="we’re here to help."
         text="Message us on WhatsApp, call or email. Tell us what needs fixing and where you are in Dubai, and we’ll get back to you."
         quote=""
-        action="Request a quote"
+        action="Book a service"
         second={
           <a className={`${heroButton} btn-glass`} href="#contact">
             <Icon name="phone" />

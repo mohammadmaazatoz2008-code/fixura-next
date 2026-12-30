@@ -23,7 +23,7 @@ export type Category = {
   quoteWord: string;
   listLabel?: string;
   heading: [string, string];
-  second?: 'projects' | 'cctv-detail';
+  second?: 'projects' | 'planner';
   items: ServiceItem[];
   process?: { heading: [string, string]; steps: Step[] };
   faq: Faq[];
@@ -841,14 +841,14 @@ export const CATEGORIES: Category[] = [
     "hero": {
       "title": "A clear view",
       "accent": "of home.",
-      "text": "Install CCTV at home or work, upgrade your recorder or set up mobile viewing for your existing system."
+      "text": "CCTV installation for villas, apartments, shops and offices in Dubai. We can also upgrade, maintain or connect your existing system to your phone."
     },
     "quoteWord": "a CCTV",
     "heading": [
       "What we",
       "install."
     ],
-    "second": "cctv-detail",
+    "second": "planner",
     "items": [
       {
         "id": "new-installation",
@@ -875,7 +875,42 @@ export const CATEGORIES: Category[] = [
         "text": "Watch live video and playback on your phone."
       }
     ],
+    "process": {
+      "heading": [
+        "From site visit",
+        "to live view."
+      ],
+      "steps": [
+        {
+          "icon": "place",
+          "title": "Check the site",
+          "text": "We look at entrances, lighting, cable routes and any equipment you want to keep."
+        },
+        {
+          "icon": "quote",
+          "title": "Agree on the plan",
+          "text": "We confirm camera positions, recording, permissions and the price with you."
+        },
+        {
+          "icon": "mobile",
+          "title": "Install and test",
+          "text": "We mount and connect the cameras, then check live video and playback with you."
+        }
+      ]
+    },
     "faq": [
+      {
+        "q": "Do I need permission to install CCTV?",
+        "a": "It depends on the property. Apartment buildings often need management approval, and many businesses in Dubai must meet the rules of the Security Industry Regulatory Agency (SIRA). Tell us your property type and we’ll discuss what applies before installation."
+      },
+      {
+        "q": "How long are recordings kept?",
+        "a": "That depends on the number of cameras, the video quality and the size of the storage. Tell us how many days you need so we can plan the recorder around it."
+      },
+      {
+        "q": "Do the cameras need the internet?",
+        "a": "A system with its own recorder can keep recording without the internet. You need a connection to watch from your phone when you’re away."
+      },
       {
         "q": "Can you install CCTV in an existing property?",
         "a": "Yes. We can assess an existing setup or plan a new installation. Include your property type and any equipment you want to keep so we can check compatibility."

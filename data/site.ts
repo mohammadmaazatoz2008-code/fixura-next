@@ -21,6 +21,10 @@ export const CONTACT = {
   hours: '',
 };
 
+/** Contact links built from CONTACT. Blank when the detail is blank. */
+export const WHATSAPP_URL = CONTACT.whatsapp && `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}`;
+export const PHONE_URL = CONTACT.phone && `tel:${CONTACT.phone.replace(/[^\d+]/g, '')}`;
+
 export type Review = { name: string; area?: string; service?: string; text: string };
 
 /**

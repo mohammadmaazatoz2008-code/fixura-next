@@ -118,7 +118,7 @@ export function SubServices({ category: c }: { category: Category }) {
       <SplitHeading title={<Accent text={c.heading} />}>
         <SideNote>Choose a service to request a quote. Your choice is added to the form, so you only need to add the details.</SideNote>
       </SplitHeading>
-      <div className="mt-[clamp(2rem,3.4vw,3.4rem)] grid grid-cols-1 gap-3 min-[601px]:grid-cols-2 min-[601px]:gap-[clamp(0.9rem,1.4vw,1.5rem)] min-[1001px]:grid-cols-3">
+      <div className={`mt-[clamp(2rem,3.4vw,3.4rem)] grid grid-cols-1 gap-3 min-[601px]:grid-cols-2 min-[601px]:gap-[clamp(0.9rem,1.4vw,1.5rem)] ${c.items.length === 4 ? 'min-[1101px]:grid-cols-4' : 'min-[1001px]:grid-cols-3'}`}>
         {c.items.map((i) => (
           <article
             key={i.id}

@@ -1,11 +1,12 @@
 import { notFound } from 'next/navigation';
 import { BeforeAfter } from '@/components/BeforeAfter';
+import { CctvPlanner } from '@/components/CctvPlanner';
 import { Hero, heroButton } from '@/components/Hero';
 import { Icon } from '@/components/Icon';
-import { DetailButton } from '@/components/QuoteButton';
+import { ServiceRows, type Row } from '@/components/PageParts';
 import { FaqSection, MoreServices, Process, SubServices } from '@/components/Sections';
 import { JsonLd } from '@/components/ui';
-import { CCTV_PLACES, DEFAULT_PROCESS } from '@/data/content';
+import { DEFAULT_PROCESS } from '@/data/content';
 import { CATEGORIES, categoryBySlug } from '@/data/services';
 import { breadcrumbLd, faqLd, pageMetadata, serviceLd } from '@/lib/seo';
 
@@ -14,6 +15,24 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ service: c.slug }));
 }
+
+const CCTV_ROWS: Row[] = [
+  {
+    photo: 'security',
+    alt: 'Dome camera fitted under the timber roof of a villa',
+    eyebrow: 'What’s included',
+    title: 'More than',
+    accent: 'a camera on a wall.',
+    text: 'A useful system starts with the right positions and ends with you knowing how to find a recording.',
+    points: [
+      ['Positions planned with you', 'We discuss coverage, blind spots and privacy before drilling.'],
+      ['Tidy cabling', 'Cable routes are agreed first and kept as discreet as the building allows.'],
+      ['Set up on your phone', 'We show you how to check live video and playback before we leave.'],
+    ],
+    quote: 'security/new-installation',
+    button: 'Get an installation quote',
+  },
+];
 
 export async function generateMetadata({ params }: PageProps<'/[service]'>) {
   const c = categoryBySlug((await params).service);
@@ -30,11 +49,11 @@ export default async function ServicePage({ params }: PageProps<'/[service]'>) {
         <Icon name="grid" />
         <span>See before &amp; after</span>
       </a>
-    ) : c.second === 'cctv-detail' ? (
-      <DetailButton detail="security" className={`${heroButton} btn-glass`}>
-        <Icon name="grid" />
-        <span>What’s included</span>
-      </DetailButton>
+    ) : c.second === 'planner' ? (
+      <a className={`${heroButton} btn-glass`} href="#planner">
+        <Icon name="camera" />
+        <span>Plan my cameras</span>
+      </a>
     ) : (
       <a className={`${heroButton} btn-glass`} href="#services">
         <Icon name="grid" />
@@ -70,14 +89,10 @@ export default async function ServicePage({ params }: PageProps<'/[service]'>) {
       <SubServices category={c} />
       {c.slug === 'renovation' && <BeforeAfter />}
       {c.slug === 'cctv' && (
-        <Process
-          id="where"
-          eyebrow="Where we install"
-          heading={['Cameras for', 'every property.']}
-          steps={CCTV_PLACES}
-          quote="security"
-          button="Start a CCTV request"
-        />
+        <>
+          <ServiceRows rows={CCTV_ROWS} />
+          <CctvPlanner />
+        </>
       )}
       <Process heading={process.heading} steps={process.steps} quote={c.process ? c.key : ''} />
       <FaqSection items={c.faq} />
