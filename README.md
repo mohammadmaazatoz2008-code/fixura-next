@@ -58,7 +58,7 @@ The text for each project is in `PROJECTS` in `data/content.ts`. The Appliance r
 
 Every page uses the same sections from `components/Sections.tsx`: the white highlights bar under the banner, cards with orange icon badges, "What's included" with two photos, numbered steps, FAQs with the "Rather talk to us?" card, and photo cards for other services. Change a section there and every page follows.
 
-- For a service page, the highlights bar and the "What's included" checklist and photos are `highlights` and `included` in `data/services.ts`.
+- On a service page, "What's included" comes straight after the banner. The highlights bar and the "What's included" checklist and photos are `highlights` and `included` in `data/services.ts`.
 - For the other pages, the highlights bar is `HIGHLIGHTS` in `data/content.ts`.
 - The CCTV page also has "Why install CCTV" and sliding photos (`CCTV_BENEFITS` and `CCTV_GALLERY` in `data/content.ts`). The sliding photos are example spaces, not finished CCTV jobs. Swap in photos of your own installations when you have them.
 

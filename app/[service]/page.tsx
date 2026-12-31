@@ -71,8 +71,8 @@ export default async function ServicePage({ params }: PageProps<'/[service]'>) {
         second={second}
       />
       <Highlights items={c.highlights} className="bg-sand" />
-      <SubServices category={c} />
       <Included included={c.included} quote={c.key} action={`Book ${c.quoteWord} service`} />
+      <SubServices category={c} />
       {c.slug === 'renovation' && <BeforeAfter />}
       {c.slug === 'cctv' && (
         <>

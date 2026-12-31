@@ -48,27 +48,29 @@ export function PhotoPair({ photos: [large, small], className = '' }: { photos: 
 /** "What's included": a checklist beside two photos. */
 export function Included({ included: x, quote, action }: { included: IncludedText; quote: string; action: string }) {
   return (
-    <section id="details" className="wrap grid grid-cols-1 items-center gap-10 py-section lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-[clamp(2.5rem,6vw,7rem)]">
-      <div>
-        <Eyebrow>What’s included</Eyebrow>
-        <h2 className="section-title">
-          <Accent text={x.heading} block />
-        </h2>
-        <p className="mt-4 max-w-[52ch]">{x.text}</p>
-        <CheckList items={x.points} />
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <QuoteButton quote={quote} className="btn btn-ink">
-            {action}
-          </QuoteButton>
-          {PHONE_URL && (
-            <a href={PHONE_URL} className="inline-flex min-h-11 items-center gap-2.5 text-[1.1rem] font-[650] tracking-[-0.02em] hover:underline hover:decoration-orange hover:decoration-2 hover:underline-offset-4">
-              <Icon name="phone" className="text-rust" />
-              {CONTACT.phone}
-            </a>
-          )}
+    <section id="details" className="bg-sand">
+      <div className="wrap grid grid-cols-1 items-center gap-10 py-section lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-[clamp(2.5rem,6vw,7rem)]">
+        <div>
+          <Eyebrow>What’s included</Eyebrow>
+          <h2 className="section-title">
+            <Accent text={x.heading} block />
+          </h2>
+          <p className="mt-4 max-w-[52ch]">{x.text}</p>
+          <CheckList items={x.points} />
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <QuoteButton quote={quote} className="btn btn-ink">
+              {action}
+            </QuoteButton>
+            {PHONE_URL && (
+              <a href={PHONE_URL} className="inline-flex min-h-11 items-center gap-2.5 text-[1.1rem] font-[650] tracking-[-0.02em] hover:underline hover:decoration-orange hover:decoration-2 hover:underline-offset-4">
+                <Icon name="phone" className="text-rust" />
+                {CONTACT.phone}
+              </a>
+            )}
+          </div>
         </div>
+        <PhotoPair photos={x.photos} />
       </div>
-      <PhotoPair photos={x.photos} />
     </section>
   );
 }
@@ -274,7 +276,7 @@ function lastCardSpan(count: number) {
 /** A category's service cards. The whole card opens the booking form with that service chosen. */
 export function SubServices({ category: c }: { category: Category }) {
   return (
-    <section id="services" className="bg-sand py-section">
+    <section id="services" className="py-section">
       <div className="wrap">
         <SectionHead eyebrow={/services$/i.test(c.name) ? c.name : `${c.name} services`} heading={c.heading}>
           Choose a service to book. Your choice is added to the form, so you only need to add the details.

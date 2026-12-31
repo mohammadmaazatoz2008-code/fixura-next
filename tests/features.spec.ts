@@ -132,7 +132,7 @@ test.describe('booking form and features', () => {
     for (const c of CATEGORIES) {
       await page.goto('/' + c.slug);
       const order = await page.locator('main > section, main > div > section').evaluateAll((s) => s.map((x) => x.id));
-      expect(order, c.slug).toEqual(['top', 'services', 'details', ...(extra[c.slug] ?? []), 'process', 'book', 'faq', 'more']);
+      expect(order, c.slug).toEqual(['top', 'details', 'services', ...(extra[c.slug] ?? []), 'process', 'book', 'faq', 'more']);
       await expect(page.locator('#services article'), c.slug).toHaveCount(c.items.length);
       await expect(page.locator('#answers details'), c.slug).toHaveCount(c.faq.length);
       await expect(page.locator('#more a[href="/' + c.slug + '"]'), 'the photo cards show other services').toHaveCount(1);
