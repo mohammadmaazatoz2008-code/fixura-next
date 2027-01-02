@@ -62,6 +62,17 @@ Every page uses the same sections from `components/Sections.tsx`: the white high
 - For the other pages, the highlights bar is `HIGHLIGHTS` in `data/content.ts`.
 - The CCTV page also has "Why install CCTV" and sliding photos (`CCTV_BENEFITS` and `CCTV_GALLERY` in `data/content.ts`). The sliding photos are example spaces, not finished CCTV jobs. Swap in photos of your own installations when you have them.
 
+## Technical SEO
+
+What is already built in, so it does not get undone by accident:
+
+- **Titles and descriptions:** every page has its own. Titles are 50–60 characters and descriptions 140–160, and a test fails if one goes outside that or repeats another page. Service titles and descriptions are in `data/services.ts`.
+- **Search tags:** canonical address, Open Graph and Twitter tags, and an `en-AE` language tag on every page (`lib/seo.ts`). Draft pages in `DRAFT_PAGES` get `noindex` and stay out of the sitemap.
+- **Structured data:** Organization and WebSite on the home page, Service, BreadcrumbList and FAQPage on the service pages.
+- **Crawling:** `robots.txt`, `sitemap.xml` and a real 404 page. Every page is one click from the home page.
+- **Speed and safety (Vercel):** `vercel.json` sets security headers and a one-week cache for photos. Files under `/_next/static` are cached for a year by Next.js.
+- **Google tools:** set `NEXT_PUBLIC_GSC_VERIFICATION` (Search Console) and `NEXT_PUBLIC_GA_ID` (Analytics 4) in `.env.production` or the Vercel dashboard. Both stay off while empty.
+
 ## Before launch
 
 1. Copy `.env.example` to `.env.production` and set `NEXT_PUBLIC_SITE_URL` to your real domain. `npm run build` prints a warning until you do.

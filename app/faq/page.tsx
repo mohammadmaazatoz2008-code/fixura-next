@@ -11,7 +11,7 @@ import { breadcrumbLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   path: '/faq',
-  title: 'FAQs — Fixura Home Services in Dubai',
+  title: 'FAQs: Quotes, Prices & Visits for Home Services — Fixura',
   description: 'Answers about quotes, prices, visits and every Fixura service in Dubai: AC, plumbing, electrical, painting, renovation, cleaning, moving and CCTV.',
 });
 

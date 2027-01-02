@@ -12,8 +12,8 @@ import { breadcrumbLd, faqLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   path: '/get-a-quote',
-  title: 'Book Home Services in Dubai — Fixura',
-  description: 'Book AC, plumbing, electrical, CCTV, renovation, cleaning and moving in Dubai. Choose a service, or message us on WhatsApp.',
+  title: 'Book a Home Service in Dubai: AC, Plumbing, CCTV — Fixura',
+  description: 'Book AC, plumbing, electrical, CCTV, renovation, cleaning and moving in Dubai. Choose a service, describe the job, or message us on WhatsApp.',
 });
 
 export default function GetAQuotePage() {

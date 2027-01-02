@@ -53,6 +53,56 @@ test.describe('links and search tags', () => {
     }
   });
 
+  test('titles, descriptions, headings, images and language tags', async ({ page, request }) => {
+    for (const path of PAGES) {
+      await page.goto(path);
+      const d = await page.evaluate(() => {
+        const all = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => Number(h.tagName[1]));
+        return {
+          title: document.title,
+          description: document.querySelector('meta[name=description]')?.getAttribute('content') ?? '',
+          h1: all.filter((n) => n === 1).length,
+          skips: all.filter((n, i) => i > 0 && n > all[i - 1] + 1).length,
+          noAlt: document.querySelectorAll('img:not([alt])').length,
+          lang: document.documentElement.lang,
+          hreflang: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => l.getAttribute('hreflang')),
+        };
+      });
+      const draft = DRAFT_PAGES.includes(path);
+      expect(d.h1, path).toBe(1);
+      expect(d.skips, path + ' skips a heading level').toBe(0);
+      expect(d.noAlt, path + ' has images with no alt attribute').toBe(0);
+      expect(d.lang, path).toBe('en-AE');
+      if (!draft) {
+        // Google cuts titles near 60 characters and descriptions near 160.
+        expect(d.title.length, path + ' title ' + d.title.length).toBeGreaterThanOrEqual(50);
+        expect(d.title.length, path + ' title ' + d.title.length).toBeLessThanOrEqual(60);
+        expect(d.description.length, path + ' description ' + d.description.length).toBeGreaterThanOrEqual(140);
+        expect(d.description.length, path + ' description ' + d.description.length).toBeLessThanOrEqual(160);
+        expect(d.hreflang.sort(), path).toEqual(['en-AE', 'x-default']);
+      }
+    }
+    await page.goto('/');
+    const ld = await page.$$eval('script[type="application/ld+json"]', (els) => els.map((e) => e.textContent || '').join(''));
+    expect(ld).toContain('"Organization"');
+    expect(ld).toContain(CONTACT.phone);
+    expect((await request.get('/manifest.webmanifest')).ok()).toBe(true);
+    expect((await request.get('/apple-icon.png')).ok()).toBe(true);
+  });
+
+  test('page titles and descriptions are all different', async ({ page }) => {
+    const seen = new Map<string, string>();
+    for (const path of PAGES.filter((p) => !DRAFT_PAGES.includes(p))) {
+      await page.goto(path);
+      const t = await page.title();
+      const d = (await page.locator('meta[name=description]').getAttribute('content')) ?? '';
+      for (const v of [t, d]) {
+        expect(seen.get(v), path + ' repeats the text of ' + seen.get(v)).toBeUndefined();
+        seen.set(v, path);
+      }
+    }
+  });
+
   test('sitemap and robots', async ({ request }) => {
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap.match(/<loc>/g)?.length).toBe(PAGES.length - DRAFT_PAGES.length);

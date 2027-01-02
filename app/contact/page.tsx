@@ -14,8 +14,8 @@ const WAYS = CONTACT.email ? 'WhatsApp, call or email' : 'WhatsApp or call';
 
 export const metadata = pageMetadata({
   path: '/contact',
-  title: 'Contact Us — Fixura Dubai',
-  description: `Contact Fixura for home maintenance, repairs, renovation, fit-out and CCTV across Dubai. ${WAYS} us.`,
+  title: 'Contact Fixura: Home Services in Dubai, WhatsApp & Call',
+  description: `Contact Fixura for home maintenance, repairs, renovation, fit-out and CCTV across Dubai. ${WAYS} us and we’ll reply with the next steps for your job.`,
 });
 
 export default function ContactPage() {

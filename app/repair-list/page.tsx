@@ -9,8 +9,8 @@ import { breadcrumbLd, faqLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   path: '/repair-list',
-  title: 'Build a Repair List — Fixura Dubai',
-  description: 'List several home repairs in Dubai and send them in one booking request. AC, plumbing, electrical, handyman and CCTV jobs.',
+  title: 'Build a Home Repair List in Dubai: Book Many Jobs — Fixura',
+  description: 'List several home repairs in Dubai and send them in one booking request. AC, plumbing, electrical, handyman and CCTV jobs, grouped into fewer visits.',
 });
 
 export default function RepairListPage() {

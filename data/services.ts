@@ -55,8 +55,8 @@ export const CATEGORIES: Category[] = [
     },
     "alt": "Technician checking the filter of a wall-mounted split AC unit",
     "short": "Servicing, repairs, cooling faults, leaks and duct cleaning.",
-    "meta": "AC services in Dubai: split and ducted AC servicing, AC repair, cooling faults, water leaks and air duct cleaning for homes and offices.",
-    "title": "AC Services & Repair in Dubai — Fixura",
+    "meta": "AC services in Dubai: split and ducted AC servicing, AC repair, cooling faults, water leaks and duct cleaning. We confirm the price before work starts.",
+    "title": "AC Repair & Servicing in Dubai: Split & Ducted — Fixura",
     "hero": {
       "title": "AC not cooling?",
       "accent": "Let’s find out why.",
@@ -192,7 +192,8 @@ export const CATEGORIES: Category[] = [
     },
     "alt": "Plumber working on the pipes under a bathroom basin",
     "short": "Leaks, drains, water heaters, pumps and tanks.",
-    "meta": "Plumbing in Dubai: emergency repairs, water leaks, clogged drains, water heaters, pumps, tanks, bath tubs and sanitary fittings.",
+    "meta": "Plumbing in Dubai: emergency repairs, water leaks, clogged drains, water heaters, pumps and tanks. We confirm the price before any work starts.",
+    "title": "Plumbing Services in Dubai: Leaks, Drains & Heaters — Fixura",
     "hero": {
       "title": "Plumbing,",
       "accent": "sorted.",
@@ -348,7 +349,8 @@ export const CATEGORIES: Category[] = [
     },
     "alt": "Electrician wiring a wall socket",
     "short": "Faults, sockets, lighting, chandeliers and rewiring.",
-    "meta": "Electrical services in Dubai: short circuits, sockets and switches, lighting, ceiling fans, chandeliers and rewiring for homes and offices.",
+    "meta": "Electrical services in Dubai: short circuits, sockets, switches, lighting, ceiling fans and rewiring for homes and offices. Price agreed before work.",
+    "title": "Electrician in Dubai: Repairs, Sockets & Lighting — Fixura",
     "hero": {
       "title": "Power and light,",
       "accent": "safely sorted.",
@@ -479,8 +481,8 @@ export const CATEGORIES: Category[] = [
     },
     "alt": "Modern kitchen with built-in appliances",
     "short": "Washing machine and fridge repairs.",
-    "meta": "Appliance repair in Dubai: washing machines that won’t spin, drain or start, and fridges or freezers that aren’t cooling.",
-    "title": "Washing Machine & Fridge Repair in Dubai — Fixura",
+    "meta": "Appliance repair in Dubai: washing machines that won’t spin, drain or start, and fridges or freezers that aren’t cooling. Book online or on WhatsApp.",
+    "title": "Appliance Repair in Dubai: Washers & Fridges — Fixura",
     "hero": {
       "title": "Appliance down?",
       "accent": "Let’s get it working.",
@@ -593,7 +595,8 @@ export const CATEGORIES: Category[] = [
     },
     "alt": "Painter rolling orange paint onto the outside wall of a modern villa",
     "short": "Interior, exterior, wallpaper and drywall repair.",
-    "meta": "Interior and exterior painting, wallpaper, end of tenancy and drywall repair for villas, apartments and offices in Dubai.",
+    "meta": "Interior and exterior painting, wallpaper, end of tenancy and drywall repair for villas, apartments and offices in Dubai. Price confirmed first.",
+    "title": "Painting Services in Dubai: Interior & Exterior — Fixura",
     "hero": {
       "title": "Fresh paint,",
       "accent": "clean finish.",
@@ -738,7 +741,8 @@ export const CATEGORIES: Category[] = [
     },
     "alt": "Carpenter at work on a timber piece",
     "short": "Furniture, doors, parquet, stairs and mouldings.",
-    "meta": "Carpentry in Dubai: custom furniture, door repair, partitions, parquet flooring, wood stairs, wall panelling and mouldings.",
+    "meta": "Carpentry in Dubai: custom furniture, door repair, partitions, parquet flooring, wood stairs and wall panelling. Tell us the job and get a price first.",
+    "title": "Carpentry in Dubai: Furniture, Doors & Partitions — Fixura",
     "hero": {
       "title": "Woodwork,",
       "accent": "made to measure.",
@@ -877,7 +881,8 @@ export const CATEGORIES: Category[] = [
     },
     "alt": "Plasterer smoothing a new wall during a renovation",
     "short": "Villas, kitchens, bathrooms, ceilings and office fit-outs.",
-    "meta": "Renovation in Dubai: villas, kitchens, bathrooms, ceilings, tiling, roofing, garages and office fit-outs.",
+    "meta": "Renovation in Dubai: villas, kitchens, bathrooms, ceilings, tiling, roofing, garages and office fit-outs. Send your plans and we confirm scope and price.",
+    "title": "Renovation in Dubai: Villas, Kitchens & Bathrooms — Fixura",
     "hero": {
       "title": "New life for",
       "accent": "your space.",
@@ -1033,7 +1038,8 @@ export const CATEGORIES: Category[] = [
     },
     "alt": "Cleaner washing large windows in a bright home",
     "short": "Home, office, deep, move-in/out and sofa cleaning.",
-    "meta": "Cleaning in Dubai: house, office, deep, move-in/out, window, floor, party, and sofa and carpet cleaning.",
+    "meta": "Cleaning in Dubai: house, office, deep, move-in/out, window, floor, party, sofa and carpet cleaning. Tell us the size and book online or on WhatsApp.",
+    "title": "Cleaning Services in Dubai: Home, Deep & Move-out — Fixura",
     "hero": {
       "title": "A spotless home,",
       "accent": "without the effort.",
@@ -1201,7 +1207,8 @@ export const CATEGORIES: Category[] = [
     },
     "alt": "Two movers carrying an armchair into a home",
     "short": "Packing, moving, furniture assembly and disposal.",
-    "meta": "Movers in Dubai: residential and commercial moving and relocation, packing, unpacking, loading, furniture disassembly and disposal.",
+    "meta": "Movers in Dubai: home and office moving, relocation, packing, loading, furniture disassembly and disposal. Tell us the job and we confirm the price.",
+    "title": "Moving Services in Dubai: Home & Office Relocation — Fixura",
     "hero": {
       "title": "Moving home,",
       "accent": "made easy.",
@@ -1367,8 +1374,8 @@ export const CATEGORIES: Category[] = [
     },
     "alt": "Two technicians fitting CCTV cameras on a building",
     "short": "Camera installation, upgrades and maintenance.",
-    "meta": "CCTV installation, upgrades, maintenance and mobile viewing for villas, apartments, shops and offices in Dubai.",
-    "title": "CCTV Installation & Security in Dubai — Fixura",
+    "meta": "CCTV installation in Dubai: cameras, upgrades, maintenance and mobile viewing for villas, apartments, shops and offices. Plan your cameras online.",
+    "title": "CCTV Installation in Dubai: Cameras & Viewing — Fixura",
     "hero": {
       "title": "A clear view",
       "accent": "of home.",

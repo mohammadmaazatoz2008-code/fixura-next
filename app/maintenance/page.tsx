@@ -9,8 +9,8 @@ import { JsonLd } from '@/components/ui';
 import { CTA, DEFAULT_PROCESS, HIGHLIGHTS, MAINTENANCE_FAQ } from '@/data/content';
 import { breadcrumbLd, faqLd, pageMetadata, serviceLd } from '@/lib/seo';
 
-const description = 'AC servicing, plumbing, electrical work, appliance and handyman repairs for apartments, villas and offices across Dubai.';
-export const metadata = pageMetadata({ path: '/maintenance', title: 'Maintenance & Repairs in Dubai — Fixura', description });
+const description = 'AC servicing, plumbing, electrical work, appliance and handyman repairs for apartments, villas and offices across Dubai. Book online or on WhatsApp.';
+export const metadata = pageMetadata({ path: '/maintenance', title: 'Home Maintenance & Repairs in Dubai: AC, Plumbing — Fixura', description });
 
 const ROWS: Row[] = [
   {

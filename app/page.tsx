@@ -8,7 +8,7 @@ import { FaqSection, Highlights, Process } from '@/components/Sections';
 import { ServicesBrowser } from '@/components/ServicesBrowser';
 import { JsonLd, SectionHead } from '@/components/ui';
 import { CTA, DEFAULT_PROCESS, HIGHLIGHTS, HOME_FAQ } from '@/data/content';
-import { faqLd, pageMetadata, websiteLd } from '@/lib/seo';
+import { faqLd, organizationLd, pageMetadata, websiteLd } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   path: '/',
@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
 export default function Home() {
   return (
     <>
-      <JsonLd data={[websiteLd(), faqLd(HOME_FAQ)]} />
+      <JsonLd data={[websiteLd(), organizationLd(), faqLd(HOME_FAQ)]} />
       <Hero
         variant="home"
         photo={{ src: '/assets/images/home-banner.webp', width: 1600, height: 800, position: '92% center' }}

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { DRAFT_PAGES, SHARE_IMAGE, SITE_URL } from '@/data/site';
+import { CONTACT, DRAFT_PAGES, PHONE_URL, SHARE_IMAGE, SITE_URL } from '@/data/site';
 import type { Category, Faq } from '@/data/services';
 
 export const pageUrl = (path: string) => SITE_URL + (path === '/' ? '/' : path);
@@ -10,7 +10,10 @@ export function pageMetadata({ path, title, description }: { path: string; title
   return {
     title: { absolute: title },
     description,
-    ...(DRAFT_PAGES.includes(path) ? { robots: { index: false } } : { alternates: { canonical: path } }),
+    ...(DRAFT_PAGES.includes(path)
+      ? { robots: { index: false } }
+      : // One language and one region, so each page points to itself. This tells Google the site is for people in the UAE.
+        { alternates: { canonical: path, languages: { 'en-AE': path, 'x-default': path } } }),
     openGraph: { type: 'website', siteName: 'Fixura', locale: 'en_AE', title, description, url: path, images: [image] },
     twitter: { card: 'summary_large_image', title, description, images: [SHARE_IMAGE.url] },
   };
@@ -51,6 +54,21 @@ export const serviceLd = ({ name, description, path, items }: { name: string; de
         },
       }
     : {}),
+});
+
+/** Who Fixura is. Only shows details that are already public on the website. */
+export const organizationLd = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Fixura',
+  url: SITE_URL + '/',
+  logo: SITE_URL + '/assets/brand/fixura.svg',
+  image: SITE_URL + SHARE_IMAGE.url,
+  areaServed: { '@type': 'City', name: 'Dubai' },
+  ...(PHONE_URL
+    ? { telephone: CONTACT.phone, contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: CONTACT.phone, areaServed: 'AE', availableLanguage: 'English' }] }
+    : {}),
+  ...(CONTACT.email ? { email: CONTACT.email } : {}),
 });
 
 export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fixura', url: SITE_URL + '/' });

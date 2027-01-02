@@ -9,6 +9,14 @@
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000')).replace(/\/+$/, '');
 
+/**
+ * Optional Google tools. Both stay off until you set them (see .env.example).
+ * NEXT_PUBLIC_GSC_VERIFICATION: the code Google Search Console gives you for "HTML tag" verification.
+ * NEXT_PUBLIC_GA_ID: your Google Analytics 4 measurement ID, like G-XXXXXXXXXX.
+ */
+export const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION || '';
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || '';
+
 /** Pages that are still drafts: kept out of search results and sitemap.xml. Remove a page here once its text is final. */
 export const DRAFT_PAGES = ['/privacy', '/terms'];
 

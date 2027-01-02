@@ -12,8 +12,8 @@ import Link from 'next/link';
 
 export const metadata = pageMetadata({
   path: '/about',
-  title: 'About Fixura — Home Services in Dubai',
-  description: 'About Fixura: home maintenance, repairs, renovation, cleaning, moving and CCTV for homes and businesses across Dubai.',
+  title: 'About Fixura: Home Maintenance & Fit-out Team in Dubai',
+  description: 'About Fixura: home maintenance, repairs, renovation, cleaning, moving and CCTV for homes and businesses across Dubai, with the price agreed first.',
 });
 
 // Owner: add verified company facts here before launch, for example when Fixura started,
