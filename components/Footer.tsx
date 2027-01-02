@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from './Icon';
 import { CATEGORIES } from '@/data/services';
-import { CONTACT, PHONE_URL, WHATSAPP_URL } from '@/data/site';
+import { CONTACT, GOOGLE_REVIEW_URL, PHONE_URL, SOCIAL, WHATSAPP_URL } from '@/data/site';
 
 const footLink =
   'flex min-h-11 items-center text-[0.96rem] tracking-[-0.015em] text-[#e0e1dc] hover:text-white hover:underline hover:underline-offset-4 md:text-base xl:min-h-0';
@@ -32,6 +32,20 @@ export function Footer() {
                 <Icon name="chat" className="size-[1.1rem] text-orange" />
                 Chat on WhatsApp
               </a>
+            )}
+            {(SOCIAL.length > 0 || GOOGLE_REVIEW_URL) && (
+              <nav aria-label="Fixura on the web" className="mt-2 flex flex-wrap gap-x-5 md:mt-4">
+                {SOCIAL.map((s) => (
+                  <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer me" className={footLink}>
+                    {s.name}
+                  </a>
+                ))}
+                {GOOGLE_REVIEW_URL && (
+                  <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className={footLink}>
+                    Review us on Google
+                  </a>
+                )}
+              </nav>
             )}
           </div>
           <div className="flex flex-col items-start md:grid md:grid-cols-[repeat(2,max-content)] md:content-start md:gap-x-9 md:gap-y-[0.68rem]">

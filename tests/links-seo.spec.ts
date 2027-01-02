@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { CATEGORIES } from '../data/services';
-import { CONTACT, DRAFT_PAGES } from '../data/site';
+import { CONTACT, DRAFT_PAGES, GOOGLE_PROFILE_URL, GOOGLE_REVIEW_URL, SOCIAL } from '../data/site';
 import { PAGES } from './pages';
 
 test.describe('links and search tags', () => {
@@ -116,6 +116,17 @@ test.describe('links and search tags', () => {
     }
     const vague = readdirSync('public/assets/images').filter((f) => f.endsWith('.webp') && !f.includes('-'));
     expect(vague, 'photo files with a one-word name').toEqual([]);
+  });
+
+  test('social, Google profile and review links show only when they are set', async ({ page }) => {
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Fixura on the web' });
+    await expect(nav).toHaveCount(SOCIAL.length || GOOGLE_REVIEW_URL ? 1 : 0);
+    if (nav) for (const s of SOCIAL) await expect(nav.getByRole('link', { name: s.name })).toHaveAttribute('href', s.url);
+    if (GOOGLE_REVIEW_URL) await expect(nav.getByRole('link', { name: 'Review us on Google' })).toHaveAttribute('href', GOOGLE_REVIEW_URL);
+    const ld = await page.$$eval('script[type="application/ld+json"]', (els) => els.map((e) => e.textContent || '').join(''));
+    for (const url of [...SOCIAL.map((s) => s.url), GOOGLE_PROFILE_URL].filter(Boolean)) expect(ld).toContain(url);
+    if (!SOCIAL.length && !GOOGLE_PROFILE_URL) expect(ld).not.toContain('sameAs');
   });
 
   test('sitemap and robots', async ({ request }) => {

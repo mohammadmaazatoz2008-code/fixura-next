@@ -38,6 +38,19 @@ export const CONTACT = {
 export const WHATSAPP_URL = CONTACT.whatsapp && `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}`;
 export const PHONE_URL = CONTACT.phone && `tel:${CONTACT.phone.replace(/[^\d+]/g, '')}`;
 
+/**
+ * Fixura's own profiles, for example { name: 'Instagram', url: 'https://www.instagram.com/yourname' }.
+ * They show in the footer and are given to Google as proof that these profiles belong to Fixura. Hidden while the list is empty.
+ * Only add accounts you run, and use the same business name and phone number on every one.
+ */
+export const SOCIAL: { name: string; url: string }[] = [];
+
+/** Your Google Business Profile on Google Maps. Given to Google in the structured data. Leave blank until you have it. */
+export const GOOGLE_PROFILE_URL = '';
+
+/** The link that opens the "write a review" box for your Google Business Profile. Shows as "Review us on Google" in the footer. */
+export const GOOGLE_REVIEW_URL = '';
+
 export type Review = { name: string; area?: string; service?: string; text: string };
 
 /**

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CONTACT, DRAFT_PAGES, PHONE_URL, SHARE_IMAGE, SITE_URL } from '@/data/site';
+import { CONTACT, DRAFT_PAGES, GOOGLE_PROFILE_URL, PHONE_URL, SHARE_IMAGE, SITE_URL, SOCIAL } from '@/data/site';
 import type { Category, Faq } from '@/data/services';
 
 export const pageUrl = (path: string) => SITE_URL + (path === '/' ? '/' : path);
@@ -69,6 +69,8 @@ export const organizationLd = () => ({
     ? { telephone: CONTACT.phone, contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: CONTACT.phone, areaServed: 'AE', availableLanguage: 'English' }] }
     : {}),
   ...(CONTACT.email ? { email: CONTACT.email } : {}),
+  ...(GOOGLE_PROFILE_URL ? { hasMap: GOOGLE_PROFILE_URL } : {}),
+  ...(SOCIAL.length || GOOGLE_PROFILE_URL ? { sameAs: [...SOCIAL.map((s) => s.url), GOOGLE_PROFILE_URL].filter(Boolean) } : {}),
 });
 
 export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fixura', url: SITE_URL + '/' });
