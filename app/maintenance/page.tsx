@@ -94,7 +94,7 @@ export default function MaintenancePage() {
         ]}
       />
       <Hero
-        photo={{ src: '/assets/images/care.webp', width: 1672, height: 941, position: '82% center' }}
+        photo={{ src: '/assets/images/ac-technician-servicing.webp', width: 1672, height: 941, position: '82% center' }}
         alt="Technician checking the filter of a wall-mounted split AC unit"
         crumb="Maintenance & repairs"
         label="Maintenance & repairs in Dubai"
@@ -133,7 +133,7 @@ export default function MaintenancePage() {
       <Process heading={DEFAULT_PROCESS.heading} steps={DEFAULT_PROCESS.steps} />
       {/* Not on phones: the booking form below does the same job */}
       <CtaBanner content={CTA.maintenance} button="Book a repair" className="pt-section max-md:hidden" />
-      <FaqSection items={MAINTENANCE_FAQ} />
+      <FaqSection items={MAINTENANCE_FAQ} heading={['Maintenance questions,', 'answered.']} />
       <MoreServices />
     </>
   );

@@ -82,7 +82,7 @@ export default async function ServicePage({ params }: PageProps<'/[service]'>) {
       )}
       <Process heading={process.heading} steps={process.steps} quote={c.process ? c.key : ''} />
       <CtaBanner content={serviceCta(c.cta)} quote={c.key} button={`Book ${c.quoteWord} service`} className="pt-section" />
-      <FaqSection items={c.faq} />
+      <FaqSection items={c.faq} heading={[`${c.name.replace(/ services$/i, '')} questions,`, 'answered.']} />
       <MoreServices current={c.slug} />
     </>
   );

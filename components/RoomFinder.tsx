@@ -81,7 +81,7 @@ export function RoomFinder() {
           className="relative w-full rounded-2xl bg-[#f6eadf] p-[clamp(0.6rem,1.4vw,1.4rem)] shadow-[0_1px_0_#ffffff_inset,0_30px_70px_-30px_#6b45204d,0_10px_24px_-12px_#6b452033] md:col-span-full md:row-start-1 md:w-[94%] md:justify-self-center md:rounded-[22px] xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:w-full"
         >
           <Image
-            src="/assets/images/rooms.webp"
+            src="/assets/images/villa-room-finder.webp"
             width={1536}
             height={1024}
             loading="lazy"

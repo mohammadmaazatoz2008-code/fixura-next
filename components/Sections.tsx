@@ -194,13 +194,13 @@ export function FaqList({ items, name, id, className = '' }: { items: Faq[]; nam
 }
 
 /** FAQ cards beside the "Rather talk to us?" card, with a link to the page that has them all. */
-export function FaqSection({ items, talk = true }: { items: Faq[]; talk?: boolean }) {
+export function FaqSection({ items, talk = true, heading = ['Good to', 'know.'] }: { items: Faq[]; talk?: boolean; heading?: [string, string] }) {
   return (
     <section id="faq" className={`wrap grid grid-cols-1 gap-9 py-section ${talk ? 'lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-[clamp(2rem,5vw,5.5rem)]' : 'max-w-[60rem]'}`}>
       <div>
         <Eyebrow>FAQs</Eyebrow>
         <h2 className="section-title">
-          Good to <em>know.</em>
+          {heading[0]} <em>{heading[1]}</em>
         </h2>
         <FaqList id="answers" name="faq" items={items} className="mt-7 md:mt-9" />
         <Link href="/faq" className="arrow-link mt-5">

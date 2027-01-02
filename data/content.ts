@@ -115,14 +115,14 @@ export const REPAIR_JOBS: { label: string; kind: string }[] = [
 export type Photo = { src: string; width: number; height: number };
 const img = (name: string, width: number, height: number): Photo => ({ src: `/assets/images/${name}.webp`, width, height });
 export const PHOTOS = {
-  care: img('care', 1672, 941),
-  plumbing: img('plumbing', 1122, 1402),
-  electrical: img('electrical', 1122, 1402),
-  joinery: img('joinery', 1122, 1402),
-  kitchen: img('kitchen', 1672, 941),
-  villa: img('villa', 1817, 866),
-  office: img('office', 1586, 992),
-  security: img('security', 1536, 1024),
+  care: img('ac-technician-servicing', 1672, 941),
+  plumbing: img('plumber-fixing-pipes', 1122, 1402),
+  electrical: img('electrician-fitting-lights', 1122, 1402),
+  joinery: img('carpentry-joinery-work', 1122, 1402),
+  kitchen: img('kitchen-renovation-after', 1672, 941),
+  villa: img('villa-renovation-after', 1817, 866),
+  office: img('office-fit-out-after', 1586, 992),
+  security: img('cctv-security-camera', 1536, 1024),
   cctv: img('cctv-banner', 1672, 941),
   home: img('home-banner', 1600, 800),
   wiring: img('electrical-banner', 1600, 800),
@@ -135,7 +135,7 @@ export const PHOTOS = {
   cleaning: img('cleaning-banner', 1600, 800),
   moving: img('moving-banner', 1774, 887),
   oldKitchen: img('before-kitchen', 1672, 941),
-  plan: img('rooms', 1536, 1024),
+  plan: img('villa-room-finder', 1536, 1024),
   acUnit: img('ac-unit', 400, 400),
   acBanner: img('ac-banner', 1774, 887),
   applianceBanner: img('appliance-banner', 1774, 887),
@@ -249,7 +249,7 @@ export const GROUP_NAMES: Record<Card['group'], string> = {
   none: 'Fixura services',
 };
 
-/** Room finder. Pin positions are percentages on the original villa illustration (rooms.webp). */
+/** Room finder. Pin positions are percentages on the original villa illustration (villa-room-finder.webp). */
 export const ROOMS: { name: string; desc: string; x: number; y: number; jobs: [string, string][] }[] = [
   { name: 'Living room', desc: 'Keep it cool, bright and comfortable.', x: 24, y: 45, jobs: [['cooling', 'AC isn’t cooling'], ['electrical', 'Replace a light or socket'], ['repairs', 'Mount shelves or a TV']] },
   { name: 'Bathroom', desc: 'Leaks, drains, tiles and full bathroom makeovers.', x: 44, y: 31, jobs: [['plumbing', 'Fix a leak or blocked drain'], ['repairs', 'Repair grout or tiles'], ['bathroom', 'Renovate the bathroom']] },
@@ -261,28 +261,28 @@ export const ROOMS: { name: string; desc: string; x: number; y: number; jobs: [s
 /**
  * Before-and-after concepts. To use real project photos, replace these files in public/assets/images/
  * (keep each pair the same size and crop) and update the text here:
- *   kitchen: before-kitchen.webp + kitchen.webp  1672 x 941
- *   villa:   before-villa.webp   + villa.webp    1816 x 866
- *   office:  before-office.webp  + office.webp   1586 x 992
+ *   kitchen: before-kitchen.webp + kitchen-renovation-after.webp  1672 x 941
+ *   villa:   before-villa.webp   + villa-renovation-after.webp    1816 x 866
+ *   office:  before-office.webp  + office-fit-out-after.webp   1586 x 992
  */
 export const PROJECTS = {
   kitchen: {
     label: 'Kitchen', title: 'Kitchen renovation', button: 'Book a kitchen renovation', quote: 'kitchen',
     description: 'Full-height walnut storage and a deeper marble island make room for three at breakfast.',
     before: 'Pale timber cupboards and dark worktops', after: 'Walnut cabinets and a marble island with seating',
-    beforeSrc: '/assets/images/before-kitchen.webp', afterSrc: '/assets/images/kitchen.webp', width: 1672, height: 941, position: 'center',
+    beforeSrc: '/assets/images/before-kitchen.webp', afterSrc: '/assets/images/kitchen-renovation-after.webp', width: 1672, height: 941, position: 'center',
   },
   villa: {
     label: 'Villa', title: 'Villa renovation', button: 'Plan a villa renovation', quote: 'villa',
     description: 'Timber screens and deeper overhangs shade the new glazing and open the living room to the pool.',
     before: 'Older stucco villa and balcony railings', after: 'Modern limestone villa with timber screens',
-    beforeSrc: '/assets/images/before-villa.webp', afterSrc: '/assets/images/villa.webp', width: 1817, height: 866, position: '74% center',
+    beforeSrc: '/assets/images/before-villa.webp', afterSrc: '/assets/images/villa-renovation-after.webp', width: 1817, height: 866, position: '74% center',
   },
   office: {
     label: 'Office', title: 'Office fit-out', button: 'Book an office fit-out', quote: 'office',
     description: 'A glass meeting room, fitted desks and a compact reception area bring daylight into the heart of the office.',
     before: 'Empty concrete office shell', after: 'Fitted office with glass partitions and walnut panelling',
-    beforeSrc: '/assets/images/before-office.webp', afterSrc: '/assets/images/office.webp', width: 1586, height: 992, position: 'center',
+    beforeSrc: '/assets/images/before-office.webp', afterSrc: '/assets/images/office-fit-out-after.webp', width: 1586, height: 992, position: 'center',
   },
 } as const;
 export type ProjectKey = keyof typeof PROJECTS;

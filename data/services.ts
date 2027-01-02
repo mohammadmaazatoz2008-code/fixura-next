@@ -69,8 +69,8 @@ export const CATEGORIES: Category[] = [
     "quoteWord": "an AC",
     "listLabel": "All AC services",
     "heading": [
-      "What we",
-      "service."
+      "AC jobs",
+      "we service."
     ],
     "highlights": [
       {
@@ -200,8 +200,8 @@ export const CATEGORIES: Category[] = [
     },
     "quoteWord": "a plumbing",
     "heading": [
-      "What we",
-      "fix."
+      "Plumbing jobs",
+      "we fix."
     ],
     "highlights": [
       {
@@ -357,8 +357,8 @@ export const CATEGORIES: Category[] = [
     },
     "quoteWord": "an electrical",
     "heading": [
-      "What we",
-      "wire."
+      "Electrical jobs",
+      "we handle."
     ],
     "highlights": [
       {
@@ -489,8 +489,8 @@ export const CATEGORIES: Category[] = [
     "quoteWord": "an appliance",
     "listLabel": "All appliance repairs",
     "heading": [
-      "What we",
-      "repair."
+      "Appliances",
+      "we repair."
     ],
     "highlights": [
       {
@@ -602,8 +602,8 @@ export const CATEGORIES: Category[] = [
     },
     "quoteWord": "a painting",
     "heading": [
-      "What we",
-      "paint."
+      "Painting jobs",
+      "we cover."
     ],
     "highlights": [
       {
@@ -748,8 +748,8 @@ export const CATEGORIES: Category[] = [
     },
     "quoteWord": "a carpentry",
     "heading": [
-      "What we",
-      "craft."
+      "Carpentry jobs",
+      "we craft."
     ],
     "highlights": [
       {
@@ -888,8 +888,8 @@ export const CATEGORIES: Category[] = [
     },
     "quoteWord": "a renovation",
     "heading": [
-      "What we",
-      "build."
+      "Renovation work",
+      "we build."
     ],
     "second": "projects",
     "highlights": [
@@ -1045,8 +1045,8 @@ export const CATEGORIES: Category[] = [
     },
     "quoteWord": "a cleaning",
     "heading": [
-      "What we",
-      "clean."
+      "Cleaning jobs",
+      "we do."
     ],
     "highlights": [
       {
@@ -1214,8 +1214,8 @@ export const CATEGORIES: Category[] = [
     },
     "quoteWord": "a moving",
     "heading": [
-      "What we",
-      "move."
+      "Moving jobs",
+      "we handle."
     ],
     "highlights": [
       {
@@ -1381,8 +1381,8 @@ export const CATEGORIES: Category[] = [
     },
     "quoteWord": "a CCTV",
     "heading": [
-      "What we",
-      "install."
+      "CCTV jobs",
+      "we install."
     ],
     "second": "call",
     "highlights": [

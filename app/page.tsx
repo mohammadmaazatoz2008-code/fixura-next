@@ -59,7 +59,7 @@ export default function Home() {
       <Process heading={DEFAULT_PROCESS.heading} steps={DEFAULT_PROCESS.steps} />
       {/* Not on phones: the booking form below does the same job */}
       <CtaBanner content={CTA.home} className="pt-section max-md:hidden" />
-      <FaqSection items={HOME_FAQ} />
+      <FaqSection items={HOME_FAQ} heading={['Home repair questions,', 'answered.']} />
     </>
   );
 }

@@ -31,7 +31,7 @@ export default function ContactPage() {
         ]}
       />
       <Hero
-        photo={{ src: '/assets/images/office.webp', width: 1586, height: 992, position: 'center' }}
+        photo={{ src: '/assets/images/office-fit-out-after.webp', width: 1586, height: 992, position: 'center' }}
         alt="Fitted office with a glass meeting room and walnut panelling"
         crumb="Contact us"
         label="Contact Fixura"

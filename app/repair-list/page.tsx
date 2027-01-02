@@ -26,7 +26,7 @@ export default function RepairListPage() {
         ]}
       />
       <Hero
-        photo={{ src: '/assets/images/joinery.webp', width: 1122, height: 1402, position: 'center' }}
+        photo={{ src: '/assets/images/carpentry-joinery-work.webp', width: 1122, height: 1402, position: 'center' }}
         alt="Handyman fitting the hinge of a kitchen cabinet door"
         crumb="Build a repair list"
         label="One booking for several jobs"

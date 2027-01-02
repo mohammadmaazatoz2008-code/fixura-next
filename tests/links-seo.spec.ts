@@ -1,4 +1,6 @@
+import { readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { CATEGORIES } from '../data/services';
 import { CONTACT, DRAFT_PAGES } from '../data/site';
 import { PAGES } from './pages';
 
@@ -101,6 +103,19 @@ test.describe('links and search tags', () => {
         seen.set(v, path);
       }
     }
+  });
+
+  test('service headings use the service name, and photo files are named for what they show', async ({ page }) => {
+    for (const path of PAGES.filter((p) => CATEGORIES.some((c) => '/' + c.slug === p))) {
+      const c = CATEGORIES.find((x) => '/' + x.slug === path)!;
+      await page.goto(path);
+      const word = c.name.replace(/ services$/i, '').split(' ')[0].toLowerCase();
+      const h2 = (await page.locator('main h2').allInnerTexts()).join(' | ').toLowerCase();
+      expect(h2, path + ' has no H2 with "' + word + '"').toContain(word);
+      expect(await page.locator('#faq h2').innerText(), path).toMatch(/questions/i);
+    }
+    const vague = readdirSync('public/assets/images').filter((f) => f.endsWith('.webp') && !f.includes('-'));
+    expect(vague, 'photo files with a one-word name').toEqual([]);
   });
 
   test('sitemap and robots', async ({ request }) => {

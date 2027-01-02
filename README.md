@@ -48,11 +48,11 @@ These are labelled "Project concepts". To use real photos, replace each pair at 
 
 | Project | Before | After | Size |
 | --- | --- | --- | --- |
-| Kitchen | `before-kitchen.webp` | `kitchen.webp` | 1672 × 941 |
-| Villa | `before-villa.webp` | `villa.webp` | 1816 × 866 |
-| Office | `before-office.webp` | `office.webp` | 1586 × 992 |
+| Kitchen | `before-kitchen.webp` | `kitchen-renovation-after.webp` | 1672 × 941 |
+| Villa | `before-villa.webp` | `villa-renovation-after.webp` | 1816 × 866 |
+| Office | `before-office.webp` | `office-fit-out-after.webp` | 1586 × 992 |
 
-The text for each project is in `PROJECTS` in `data/content.ts`. The Appliance repair page uses `kitchen.webp` as a stand-in banner.
+The text for each project is in `PROJECTS` in `data/content.ts`. The Appliance repair page uses `kitchen-renovation-after.webp` as a stand-in banner.
 
 ### Page design
 
@@ -71,6 +71,7 @@ What is already built in, so it does not get undone by accident:
 - **Structured data:** Organization and WebSite on the home page, Service, BreadcrumbList and FAQPage on the service pages.
 - **Crawling:** `robots.txt`, `sitemap.xml` and a real 404 page. Every page is one click from the home page.
 - **Speed and safety (Vercel):** `vercel.json` sets security headers and a one-week cache for photos. Files under `/_next/static` are cached for a year by Next.js.
+- **On-page:** each service page has the service name in its title, headings and FAQ heading ("Plumbing questions, answered."). Photo files are named for what they show (`plumber-fixing-pipes.webp`), and a test fails on a one-word file name. Keep that when you add photos.
 - **Google tools:** set `NEXT_PUBLIC_GSC_VERIFICATION` (Search Console) and `NEXT_PUBLIC_GA_ID` (Analytics 4) in `.env.production` or the Vercel dashboard. Both stay off while empty.
 
 ## Before launch
