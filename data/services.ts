@@ -48,10 +48,9 @@ export const CATEGORIES: Category[] = [
     "icon": "ac",
     "key": "cooling",
     "photo": {
-      "src": "/assets/images/care.webp",
-      "width": 1672,
-      "height": 941,
-      "position": "82% center"
+      "src": "/assets/images/ac-banner.webp",
+      "width": 1774,
+      "height": 887
     },
     "alt": "Technician checking the filter of a wall-mounted split AC unit",
     "short": "Servicing, repairs, cooling faults, leaks and duct cleaning.",
@@ -93,9 +92,9 @@ export const CATEGORIES: Category[] = [
     "included": {
       "photos": [
         {
-          "photo": "care",
-          "alt": "Technician checking the filter of a wall-mounted AC unit",
-          "position": "84% center"
+          "photo": "acBanner",
+          "alt": "Technician in a white uniform checking the filter of a wall-mounted split AC unit",
+          "position": "72% center"
         },
         {
           "photo": "acUnit",
@@ -474,12 +473,11 @@ export const CATEGORIES: Category[] = [
     "icon": "washer",
     "key": "appliance",
     "photo": {
-      "src": "/assets/images/kitchen.webp",
-      "width": 1672,
-      "height": 941,
-      "position": "60% center"
+      "src": "/assets/images/appliance-banner.webp",
+      "width": 1774,
+      "height": 887
     },
-    "alt": "Modern kitchen with built-in appliances",
+    "alt": "Technician in a white uniform repairing a washing machine",
     "short": "Washing machine and fridge repairs.",
     "meta": "Appliance repair in Dubai: washing machines that won’t spin, drain or start, and fridges or freezers that aren’t cooling. Book online or on WhatsApp.",
     "title": "Appliance Repair in Dubai: Washers & Fridges — Fixura",
@@ -514,9 +512,9 @@ export const CATEGORIES: Category[] = [
     "included": {
       "photos": [
         {
-          "photo": "kitchen",
-          "alt": "Kitchen with a marble island and walnut cabinets",
-          "position": "40% center"
+          "photo": "applianceBanner",
+          "alt": "Technician in a white uniform repairing a washing machine",
+          "position": "72% center"
         },
         {
           "photo": "oldKitchen",

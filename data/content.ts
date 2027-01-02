@@ -137,6 +137,8 @@ export const PHOTOS = {
   oldKitchen: img('before-kitchen', 1672, 941),
   plan: img('rooms', 1536, 1024),
   acUnit: img('ac-unit', 400, 400),
+  acBanner: img('ac-banner', 1774, 887),
+  applianceBanner: img('appliance-banner', 1774, 887),
   // "Book a service" banners
   bookCarpentry: img('book-carpentry', 1584, 672),
   bookCctv: img('book-cctv', 1584, 672),
